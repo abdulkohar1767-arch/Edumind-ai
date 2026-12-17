@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduMind — Belajar Matematika</title>
+<style>
+:root{--blue:#2563eb;--navy:#14213d;--bg:#f5f7fb;--muted:#64748b;--line:#e5eaf2;--green:#15803d}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#172033}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--navy)}.logo{background:var(--blue);color:#fff;border-radius:12px;width:36px;height:36px;display:grid;place-items:center}
+header small{color:var(--muted);font-weight:500;font-size:12px}
+main{max-width:980px;margin:24px auto;padding:0 16px 90px}
+.hero{background:linear-gradient(120deg,#1d4ed8,#3b82f6);color:white;border-radius:22px;padding:24px;margin-bottom:18px}
+.hero h1{font-size:25px;margin:0 0 7px}.hero p{margin:0;color:#eaf1ff;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 4px 16px rgba(15,23,42,.035)}
+.stat strong{display:block;font-size:25px;color:var(--navy)}.stat span,.muted{color:var(--muted);font-size:13px}
+.section-title{font-size:18px;margin:24px 0 12px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{display:flex;gap:13px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);background:#fff;border-radius:16px;padding:17px;cursor:pointer;color:inherit}
+.tile .ico{width:42px;height:42px;border-radius:12px;background:#eff6ff;color:var(--blue);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.tile b{display:block;margin-bottom:4px}.tile:hover{border-color:#93b4ff}
+button,select{font:inherit}button.primary{background:var(--blue);color:white;border:0;border-radius:11px;padding:12px 17px;font-weight:700;cursor:pointer}
+button.secondary{background:#eff6ff;color:var(--blue);border:1px solid #dbeafe;border-radius:11px;padding:11px 15px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.page{display:none}.page.active{display:block}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+select{padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#172033}
+.question{font-size:19px;line-height:1.5;font-weight:700;margin:15px 0}
+.option{display:block;width:100%;text-align:left;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:white;margin:9px 0;cursor:pointer}
+.option.selected{border:2px solid var(--blue);background:#eff6ff}.option.correct{border-color:#22c55e;background:#f0fdf4}.option.wrong{border-color:#ef4444;background:#fef2f2}
+.feedback{padding:14px;border-radius:12px;margin-top:13px;line-height:1.55;background:#f1f5f9}
+.topic{padding:14px 0;border-bottom:1px solid var(--line)}.topic:last-child{border:0}
+.progressbar{height:10px;background:#e9eef7;border-radius:20px;overflow:hidden;margin:8px 0}.progressbar div{height:100%;background:var(--blue);width:0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:8}
+nav button{background:none;border:0;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 10px}
+nav button.active{color:var(--blue);font-weight:800}nav span{font-size:19px}
+.notice{background:#fffbeb;border:1px solid #fde68a;color:#854d0e;padding:12px;border-radius:12px;font-size:13px;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:25px 0}
+@media(min-width:720px){nav{position:static;max-width:980px;margin:0 auto 25px;border:1px solid var(--line);border-radius:14px;justify-content:flex-start;padding:8px}nav button{flex-direction:row;font-size:13px;padding:9px 16px}main{padding-bottom:25px}}
+@media(max-width:560px){.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.grid{grid-template-columns:1fr}.hero{padding:20px}.hero h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">∑</div><div>EduMind <small>MATEMATIKA</small></div></div><small>Versi demo 0.1</small></header>
+<nav>
+<button class="active" data-page="home"><span>⌂</span>Beranda</button>
+<button data-page="quiz"><span>✎</span>Latihan</button>
+<button data-page="topics"><span>▤</span>Materi</button>
+<button data-page="progress"><span>▥</span>Progres</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<div class="hero"><h1>Belajar matematika, selangkah demi selangkah.</h1><p>Latihan soal, periksa jawaban, dan pantau perkembangan belajarmu.</p></div>
+<div class="stats">
+<div class="card stat"><strong id="totalStat">0</strong><span>Soal dikerjakan</span></div>
+<div class="card stat"><strong id="correctStat">0</strong><span>Jawaban benar</span></div>
+<div class="card stat"><strong id="accuracyStat">0%</strong><span>Akurasi</span></div>
+</div>
+<h2 class="section-title">Mulai belajar</h2>
+<div class="grid">
+<button class="tile" onclick="showPage('quiz')"><div class="ico">✎</div><div><b>Latihan soal</b><span class="muted">Uji pemahamanmu dengan soal pilihan ganda.</span></div></button>
+<button class="tile" onclick="showPage('topics')"><div class="ico">▤</div><div><b>Perpustakaan materi</b><span class="muted">Jelajahi topik matematika SMA.</span></div></button>
+<button class="tile" onclick="showPage('progress')"><div class="ico">▥</div><div><b>Progres belajar</b><span class="muted">Lihat hasil latihan yang tersimpan.</span></div></button>
+<button class="tile" onclick="startQuiz()"><div class="ico">↻</div><div><b>Latihan acak</b><span class="muted">Kerjakan soal dari beberapa materi.</span></div></button>
+</div>
+<h2 class="section-title">Catatan</h2><div class="notice">Ini adalah prototipe awal tanpa AI dan tanpa akun online. Hasil latihan tersimpan di browser/perangkat ini saja.</div>
+</section>
+
+<section id="quiz" class="page">
+<h2 class="section-title">Latihan Matematika</h2>
+<div class="card">
+<div class="row"><label for="grade">Kelas</label><select id="grade"><option>X</option><option>XI</option><option>XII</option><option>Semua</option></select><label for="topicFilter">Materi</label><select id="topicFilter"><option value="Semua">Semua materi</option><option>Eksponen</option><option>Persamaan kuadrat</option><option>Matriks</option><option>Fungsi invers</option></select></div>
+<div id="quizArea"><p class="muted">Pilih kelas dan materi, lalu mulai latihan.</p><button class="primary" onclick="startQuiz()">Mulai latihan</button></div>
+</div>
+</section>
+
+<section id="topics" class="page">
+<h2 class="section-title">Perpustakaan Materi</h2>
+<div class="card">
+<div class="topic"><b>Kelas X — Eksponen</b><p class="muted">Sifat-sifat perpangkatan, pangkat nol, negatif, dan rasional.</p></div>
+<div class="topic"><b>Kelas X — Persamaan kuadrat</b><p class="muted">Akar-akar persamaan, diskriminan, dan pemfaktoran.</p></div>
+<div class="topic"><b>Kelas XI — Matriks</b><p class="muted">Operasi matriks, determinan, dan invers matriks.</p></div>
+<div class="topic"><b>Kelas XI — Fungsi invers</b><p class="muted">Menentukan invers, domain, dan range fungsi.</p></div>
+<div class="topic"><b>Kelas XII — Statistika</b><p class="muted">Ukuran pemusatan dan penyebaran data.</p></div>
+<div class="topic"><b>Kelas XII — Peluang</b><p class="muted">Aturan pencacahan dan peluang kejadian.</p></div>
+<p class="muted">Materi saat ini berupa daftar topik awal. Penjelasan lengkap akan ditambahkan pada versi berikutnya.</p>
+</div>
+</section>
+
+<section id="progress" class="page">
+<h2 class="section-title">Progres Belajarku</h2>
+<div class="card">
+<div class="stats">
+<div class="stat"><strong id="pTotal">0</strong><span>Total soal</span></div>
+<div class="stat"><strong id="pCorrect">0</strong><span>Benar</span></div>
+<div class="stat"><strong id="pAccuracy">0%</strong><span>Akurasi</span></div>
+</div>
+<h3>Riwayat latihan</h3><div id="history" class="muted">Belum ada latihan. Mulai kerjakan soal untuk melihat progres.</div>
+<button class="secondary" onclick="resetProgress()">Hapus riwayat di perangkat ini</button>
+</div>
+</section>
+<footer>EduMind AI · Prototipe pendidikan · Belajar dengan memahami proses</footer>
+</main>
+<script>
+const questions=[
+{grade:"X",topic:"Eksponen",q:"Berapakah nilai dari 2³ × 2²?",opts:["16","24","32","64"],a:2,why:"Gunakan sifat aᵐ × aⁿ = aᵐ⁺ⁿ. Jadi 2³ × 2² = 2⁵ = 32."},
+{grade:"X",topic:"Eksponen",q:"Nilai dari 5⁰ + 2² adalah ...",opts:["4","5","6","9"],a:1,why:"Bilangan bukan nol berpangkat nol bernilai 1. Jadi 5⁰ + 2² = 1 + 4 = 5."},
+{grade:"X",topic:"Persamaan kuadrat",q:"Akar-akar persamaan x² − 5x + 6 = 0 adalah ...",opts:["1 dan 6","−2 dan −3","2 dan 3","−1 dan −6"],a:2,why:"Faktorkan menjadi (x − 2)(x − 3) = 0, sehingga x = 2 atau x = 3."},
+{grade:"XI",topic:"Matriks",q:"Determinan matriks [[2, 1], [3, 4]] adalah ...",opts:["5","8","11","−5"],a:0,why:"Determinan matriks 2×2 adalah ad − bc. Jadi (2×4) − (1×3) = 5."},
+{grade:"XI",topic:"Matriks",q:"Jika A = [[1, 2], [0, 3]], berapakah elemen baris ke-2 kolom ke-2?",opts:["0","1","2","3"],a:3,why:"Baris kedua adalah [0, 3]. Elemen kolom kedua pada baris tersebut adalah 3."},
+{grade:"XI",topic:"Fungsi invers",q:"Jika f(x) = 2x + 3, maka f⁻¹(x) adalah ...",opts:["2x − 3","(x − 3)/2","(x + 3)/2","1/(2x + 3)"],a:1,why:"Misalkan y = 2x + 3. Tukar x dan y: x = 2y + 3. Maka y = (x − 3)/2."},
+{grade:"XII",topic:"Statistika",q:"Rata-rata dari data 4, 6, 8, 10 adalah ...",opts:["6","7","8","9"],a:1,why:"Rata-rata = jumlah data ÷ banyak data = (4+6+8+10) ÷ 4 = 28 ÷ 4 = 7."},
+{grade:"XII",topic:"Peluang",q:"Sebuah dadu bersisi enam dilempar sekali. Peluang muncul angka genap adalah ...",opts:["1/6","1/3","1/2","2/3"],a:2,why:"Angka genap adalah 2, 4, dan 6. Ada 3 hasil yang sesuai dari 6 kemungkinan. Peluang = 3/6 = 1/2."}
+];
+let current=null,selected=null,answered=false;
+function getData(){try{return JSON.parse(localStorage.getItem("edumind_progress")||'{"total":0,"correct":0,"history":[]}')}catch(e){return {total:0,correct:0,history:[]}}}
+function saveData(d){localStorage.setItem("edumind_progress",JSON.stringify(d));updateStats()}
+function updateStats(){const d=getData(),acc=d.total?Math.round(d.correct/d.total*100):0;["totalStat","pTotal"].forEach(id=>document.getElementById(id).textContent=d.total);["correctStat","pCorrect"].forEach(id=>document.getElementById(id).textContent=d.correct);["accuracyStat","pAccuracy"].forEach(id=>document.getElementById(id).textContent=acc+"%");document.getElementById("history").innerHTML=d.history.length?d.history.slice(-8).reverse().map(h=>`<div class="topic"><b>${h.topic}</b><div class="muted">${h.q} — ${h.ok?"Benar":"Belum tepat"}</div></div>`).join(""):"Belum ada latihan. Mulai kerjakan soal untuk melihat progres."}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="progress")updateStats();window.scrollTo(0,0)}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function startQuiz(){showPage("quiz");const g=document.getElementById("grade").value,t=document.getElementById("topicFilter").value;let list=questions.filter(q=>(g==="Semua"||q.grade===g)&&(t==="Semua"||q.topic===t));if(!list.length){document.getElementById("quizArea").innerHTML='<p>Belum ada soal untuk pilihan ini. Coba materi atau kelas lain.</p>';return}current=list[Math.floor(Math.random()*list.length)];selected=null;answered=false;renderQuestion()}
+function renderQuestion(){const area=document.getElementById("quizArea");area.innerHTML=`<div class="muted">${current.grade} · ${current.topic}</div><div class="question">${current.q}</div>${current.opts.map((o,i)=>`<button class="option" id="opt${i}" onclick="choose(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}<div class="row" style="margin-top:14px"><button class="primary" id="checkBtn" onclick="checkAnswer()" disabled>Periksa jawaban</button><button class="secondary" onclick="startQuiz()">Soal berikutnya</button></div><div id="feedback"></div>`}
+function choose(i){if(answered)return;selected=i;current.opts.forEach((_,j)=>document.getElementById("opt"+j).classList.toggle("selected",j===i));document.getElementById("checkBtn").disabled=false}
+function checkAnswer(){if(selected===null||answered)return;answered=true;const correct=current.a;const ok=selected===correct;current.opts.forEach((_,j)=>{const el=document.getElementById("opt"+j);if(j===correct)el.classList.add("correct");else if(j===selected&&!ok)el.classList.add("wrong")});document.getElementById("feedback").innerHTML=`<div class="feedback"><b>${ok?"Benar!":"Belum tepat."}</b><br>${current.why}</div>`;const d=getData();d.total++;if(ok)d.correct++;d.history.push({topic:current.topic,q:current.q,ok});saveData(d)}
+function resetProgress(){if(confirm("Hapus semua riwayat latihan pada perangkat ini?")){localStorage.removeItem("edumind_progress");updateStats()}}
+updateStats();
+</script>
+</body>
+</html>
