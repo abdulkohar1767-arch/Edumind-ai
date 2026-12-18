@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>EduMind AI — Platform Belajar Matematika SMA</title>
-  <meta name="description" content="Platform pembelajaran matematika berbasis web untuk siswa SMA kelas X, XI, dan XII di Indonesia." />
+  <meta name="description" content="Platform pembelajaran matematika berbasis web untuk siswa SMA kelas X, XI, dan XII di Indonesia dengan pengayaan universitas." />
   <meta property="og:title" content="EduMind AI — Platform Belajar Matematika SMA" />
-  <meta property="og:description" content="Platform pembelajaran matematika berbasis web untuk siswa SMA kelas X, XI, dan XII di Indonesia." />
+  <meta property="og:description" content="Platform pembelajaran matematika berbasis web untuk siswa SMA kelas X, XI, dan XII di Indonesia dengan pengayaan universitas." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -69,7 +69,7 @@
       font-family: inherit;
     }
 
-    button:focus-visible, select:focus-visible, a:focus-visible {
+    button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible {
       outline: 2px solid var(--primary);
       outline-offset: 2px;
     }
@@ -321,7 +321,7 @@
       font-size: 14px;
       line-height: 1.6;
       color: #EFF6FF;
-      max-width: 540px;
+      max-width: 560px;
     }
 
     .welcome-actions {
@@ -578,9 +578,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding-top: 12px;
       border-top: 1px solid var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .topic-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .formula-preview {
@@ -589,6 +597,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 100%;
     }
 
     .segmented {
@@ -623,6 +632,56 @@
       background: var(--bg-surface);
       color: var(--primary);
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Search & Filter Toolbar */
+    .filter-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .input-search {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px 10px 40px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-size: 14px;
+      transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+    }
+
+    .input-search:focus {
+      background: var(--bg-surface);
+      border-color: var(--primary);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
     }
 
     .quiz-controls {
@@ -666,6 +725,264 @@
       border-color: #CBD5E1;
     }
 
+    /* Curriculum Roadmap Accordion / Table */
+    .roadmap-box {
+      margin-top: 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .roadmap-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--bg-surface);
+      border: 0;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-main);
+      min-height: 56px;
+    }
+
+    .roadmap-toggle:hover {
+      background: var(--bg-canvas);
+    }
+
+    .roadmap-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .roadmap-body.open {
+      display: block;
+    }
+
+    .roadmap-group {
+      padding-top: 16px;
+    }
+
+    .roadmap-group-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 10px;
+    }
+
+    .roadmap-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .roadmap-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      background: var(--bg-canvas);
+      font-size: 13px;
+    }
+
+    .roadmap-item-link {
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .roadmap-item-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Lesson Detail Page (9 Sections) */
+    .lesson-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .lesson-header-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 16px;
+    }
+
+    .lesson-title {
+      font-size: clamp(1.375rem, 2.5vw, 1.75rem);
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      margin: 6px 0 10px;
+      text-wrap: balance;
+    }
+
+    .lesson-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .lesson-block {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .lesson-block-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lesson-block p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--text-body);
+      line-height: 1.65;
+    }
+
+    .lesson-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .lesson-list {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text-body);
+      line-height: 1.6;
+    }
+
+    .theorem-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .formula-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .formula-eq {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary);
+      word-break: break-word;
+    }
+
+    .formula-caption {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      color: var(--text-body);
+      line-height: 1.55;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .self-practice-item {
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--bg-canvas);
+    }
+
+    .self-practice-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .self-practice-answer {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 13px;
+      color: var(--text-body);
+      line-height: 1.55;
+    }
+
+    .self-practice-answer.open {
+      display: block;
+    }
+
+    /* Quiz Workspace */
     .question-box {
       padding: 4px 0;
     }
@@ -826,6 +1143,20 @@
       color: var(--text-muted);
       margin: 0 0 16px;
       font-size: 14px;
+    }
+
+    .eval-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--text-main);
     }
 
     .history-list {
@@ -1002,7 +1333,7 @@
     }
 
     @media (min-width: 640px) {
-      .grid-2 {
+      .grid-2, .filter-grid, .formula-grid, .roadmap-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .grid-3 {
@@ -1108,6 +1439,9 @@
       .main-content {
         padding: 28px 28px 40px;
       }
+      .filter-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
     }
 
     @media (min-width: 1024px) {
@@ -1132,7 +1466,7 @@
       .stat-value {
         font-size: 20px;
       }
-      .card {
+      .card, .lesson-block, .lesson-header-card {
         padding: 16px;
       }
       .question {
@@ -1143,6 +1477,7 @@
 </head>
 <body>
   <div class="app-shell">
+    <!-- Desktop Sidebar -->
     <aside class="sidebar" aria-label="Navigasi utama">
       <a href="#home" class="sidebar-brand" onclick="showPage('home'); return false;">
         <div class="brand-mark" aria-hidden="true">∑</div>
@@ -1169,11 +1504,12 @@
       </nav>
 
       <div class="sidebar-footer">
-        <strong>Matematika SMA</strong>
-        <span>Kelas X, XI, dan XII · Penyimpanan lokal perangkat</span>
+        <strong>Kurikulum Matematika</strong>
+        <span>SMA X–XII &amp; Pengayaan Universitas · Tersimpan lokal</span>
       </div>
     </aside>
 
+    <!-- Main Workspace -->
     <div class="main-wrapper">
       <header class="topbar">
         <div class="topbar-left">
@@ -1189,15 +1525,16 @@
       </header>
 
       <main class="main-content">
+        <!-- PAGE: BERANDA -->
         <section id="home" class="page active">
           <div class="welcome-card">
             <div class="welcome-grid">
               <div>
-                <p class="welcome-kicker">Matematika SMA · Kelas X, XI &amp; XII</p>
+                <p class="welcome-kicker">Matematika SMA Kelas X, XI, XII &amp; Pengayaan Universitas</p>
                 <h1 class="welcome-title">Belajar matematika, selangkah demi selangkah.</h1>
-                <p class="welcome-desc">Selamat datang di EduMind AI. Kerjakan latihan soal terstruktur, pelajari pembahasan langkah demi langkah, dan pantau perkembangan belajarmu.</p>
+                <p class="welcome-desc">Selamat datang di EduMind AI. Jelajahi modul materi terstruktur, pahami definisi hingga contoh pembahasan, dan uji kemampuanmu melalui bank soal berjenjang.</p>
                 <div class="welcome-actions">
-                  <button type="button" class="btn btn-hero-white" onclick="showPage('quiz')">Mulai Latihan Soal</button>
+                  <button type="button" class="btn btn-hero-white" onclick="showPage('topics')">Jelajahi Katalog Materi</button>
                   <button type="button" class="btn btn-hero-ghost" onclick="startQuiz()">Latihan Acak</button>
                 </div>
               </div>
@@ -1242,13 +1579,22 @@
           </div>
 
           <div class="grid-2">
+            <button type="button" class="action-tile" onclick="showPage('topics')">
+              <div class="tile-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>
+              </div>
+              <div class="tile-body">
+                <b class="tile-title">Katalog materi terstruktur</b>
+                <span class="tile-desc">Cari materi berdasarkan kelas, bab, subbab, dan tingkat kesulitan.</span>
+              </div>
+            </button>
             <button type="button" class="action-tile" onclick="showPage('quiz')">
               <div class="tile-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>
               </div>
               <div class="tile-body">
-                <b class="tile-title">Latihan soal</b>
-                <span class="tile-desc">Pilih kelas dan materi lalu uji pemahamanmu dengan soal pilihan ganda.</span>
+                <b class="tile-title">Bank soal &amp; evaluasi</b>
+                <span class="tile-desc">Kerjakan soal Dasar, Menengah, Analisis, HOTS, Olimpiade, hingga Universitas.</span>
               </div>
             </button>
             <button type="button" class="action-tile" onclick="startQuiz()">
@@ -1257,16 +1603,7 @@
               </div>
               <div class="tile-body">
                 <b class="tile-title">Latihan acak</b>
-                <span class="tile-desc">Kerjakan soal acak dari berbagai materi untuk mengasah ketelitian.</span>
-              </div>
-            </button>
-            <button type="button" class="action-tile" onclick="showPage('topics')">
-              <div class="tile-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>
-              </div>
-              <div class="tile-body">
-                <b class="tile-title">Perpustakaan materi</b>
-                <span class="tile-desc">Jelajahi daftar topik matematika SMA kelas X, XI, dan XII.</span>
+                <span class="tile-desc">Uji pemahaman lintas bab dengan soal acak beserta pembahasan lengkap.</span>
               </div>
             </button>
             <button type="button" class="action-tile" onclick="showPage('progress')">
@@ -1275,7 +1612,7 @@
               </div>
               <div class="tile-body">
                 <b class="tile-title">Progres belajar</b>
-                <span class="tile-desc">Lihat hasil latihan dan riwayat jawaban yang tersimpan di perangkat ini.</span>
+                <span class="tile-desc">Pantau ketepatan per topik dan riwayat latihan di perangkat ini.</span>
               </div>
             </button>
           </div>
@@ -1289,42 +1626,66 @@
 
           <div class="section-header">
             <h2 class="section-title">Kartu Materi Matematika</h2>
+            <button type="button" class="section-link" onclick="showPage('topics')">Buka katalog</button>
           </div>
 
           <div id="homeTopicsGrid" class="grid-3"></div>
 
           <div class="notice" role="note">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-            <div>Ini adalah prototipe awal tanpa AI dan tanpa akun online. Hasil latihan tersimpan di browser/perangkat ini saja.</div>
+            <div>Ini adalah versi konten tahap pertama tanpa akun online dan tanpa API key eksternal. Seluruh hasil latihan tersimpan aman di browser/perangkat ini saja.</div>
           </div>
         </section>
 
+        <!-- PAGE: LATIHAN & EVALUASI -->
         <section id="quiz" class="page">
-          <div class="section-header">
-            <h2 class="section-title">Latihan Matematika</h2>
+          <div class="section-header" style="flex-wrap: wrap;">
+            <h2 class="section-title">Latihan &amp; Bank Soal</h2>
+            <div class="segmented" role="tablist" aria-label="Mode latihan">
+              <button type="button" class="seg-btn active" id="modePracticeBtn" onclick="setQuizMode('practice')">Latihan Bebas</button>
+              <button type="button" class="seg-btn" id="modeEvalBtn" onclick="setQuizMode('evaluation')">Evaluasi Terstruktur</button>
+            </div>
           </div>
 
           <div class="card">
             <div class="quiz-controls">
               <div class="field-group">
-                <label class="field-label" for="grade">Kelas</label>
+                <label class="field-label" for="grade">Jenjang / Kelas</label>
                 <select id="grade" class="input-select">
                   <option value="Semua">Semua</option>
-                  <option value="X" selected>X</option>
-                  <option value="XI">XI</option>
-                  <option value="XII">XII</option>
+                  <option value="X" selected>Kelas X</option>
+                  <option value="XI">Kelas XI</option>
+                  <option value="XII">Kelas XII</option>
+                  <option value="Universitas">Pengayaan Universitas</option>
                 </select>
               </div>
               <div class="field-group">
-                <label class="field-label" for="topicFilter">Materi</label>
+                <label class="field-label" for="topicFilter">Materi / Bab</label>
                 <select id="topicFilter" class="input-select">
                   <option value="Semua">Semua materi</option>
                   <option value="Eksponen">Eksponen</option>
                   <option value="Persamaan kuadrat">Persamaan kuadrat</option>
+                  <option value="Trigonometri">Trigonometri</option>
                   <option value="Matriks">Matriks</option>
                   <option value="Fungsi invers">Fungsi invers</option>
+                  <option value="Limit & Turunan">Limit &amp; Turunan</option>
+                  <option value="Integral">Integral</option>
                   <option value="Statistika">Statistika</option>
                   <option value="Peluang">Peluang</option>
+                  <option value="Calculus">Calculus (Universitas)</option>
+                  <option value="Linear Algebra">Linear Algebra (Universitas)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="difficultyFilter">Kategori Soal</label>
+                <select id="difficultyFilter" class="input-select">
+                  <option value="Semua">Semua tingkat</option>
+                  <option value="Dasar">Dasar</option>
+                  <option value="Menengah">Menengah</option>
+                  <option value="Analisis">Analisis</option>
+                  <option value="HOTS">HOTS</option>
+                  <option value="Olimpiade">Olimpiade</option>
+                  <option value="Pengayaan universitas">Pengayaan universitas</option>
                 </select>
               </div>
               <button type="button" class="btn btn-primary" onclick="startQuiz()">Tampilkan Soal</button>
@@ -1332,32 +1693,98 @@
 
             <div id="quizArea">
               <div class="quiz-empty">
-                <p>Pilih kelas dan materi di atas, lalu mulai latihan untuk mengerjakan soal.</p>
+                <p>Pilih jenjang, materi, dan kategori soal di atas, lalu mulai latihan atau evaluasi.</p>
                 <button type="button" class="btn btn-primary" onclick="startQuiz()">Mulai latihan</button>
               </div>
             </div>
           </div>
         </section>
 
+        <!-- PAGE: KATALOG MATERI -->
         <section id="topics" class="page">
           <div class="section-header" style="flex-wrap: wrap;">
-            <h2 class="section-title">Perpustakaan Materi</h2>
-            <div class="segmented" role="tablist" aria-label="Filter kelas materi">
+            <h2 class="section-title">Katalog &amp; Hierarki Materi</h2>
+            <div class="segmented" role="tablist" aria-label="Filter jenjang materi">
               <button type="button" class="seg-btn active" data-grade-filter="Semua" onclick="filterTopics('Semua', this)">Semua</button>
               <button type="button" class="seg-btn" data-grade-filter="X" onclick="filterTopics('X', this)">Kelas X</button>
               <button type="button" class="seg-btn" data-grade-filter="XI" onclick="filterTopics('XI', this)">Kelas XI</button>
               <button type="button" class="seg-btn" data-grade-filter="XII" onclick="filterTopics('XII', this)">Kelas XII</button>
+              <button type="button" class="seg-btn" data-grade-filter="Universitas" onclick="filterTopics('Universitas', this)">Universitas</button>
             </div>
           </div>
 
+          <div class="filter-panel">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="topicSearch" type="search" class="input-search" placeholder="Cari materi, bab, subbab, atau rumus (misal: Eksponen, Matriks, Eigen)..." oninput="applyCatalogFilters()" aria-label="Cari materi matematika" />
+            </div>
+            <div class="filter-grid">
+              <div class="field-group">
+                <label class="field-label" for="catalogGradeSelect">Kelas / Kategori</label>
+                <select id="catalogGradeSelect" class="input-select" onchange="onCatalogGradeChange()">
+                  <option value="Semua">Semua jenjang</option>
+                  <option value="X">SMA Kelas X</option>
+                  <option value="XI">SMA Kelas XI</option>
+                  <option value="XII">SMA Kelas XII</option>
+                  <option value="Universitas">Pengayaan Universitas</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="babFilter">Bab</label>
+                <select id="babFilter" class="input-select" onchange="onBabFilterChange()">
+                  <option value="Semua">Semua bab</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="subbabFilter">Subbab</label>
+                <select id="subbabFilter" class="input-select" onchange="applyCatalogFilters()">
+                  <option value="Semua">Semua subbab</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="difficultyCatalogFilter">Tingkat Kesulitan</label>
+                <select id="difficultyCatalogFilter" class="input-select" onchange="applyCatalogFilters()">
+                  <option value="Semua">Semua tingkat</option>
+                  <option value="Dasar">Dasar</option>
+                  <option value="Menengah">Menengah</option>
+                  <option value="Analisis">Analisis</option>
+                  <option value="HOTS">HOTS</option>
+                  <option value="Olimpiade">Olimpiade</option>
+                  <option value="Pengayaan universitas">Pengayaan universitas</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="catalogResultMeta" class="meta-line" style="margin-bottom: 12px;"></div>
           <div id="topicsLibraryGrid" class="grid-3"></div>
 
-          <div class="notice" role="note">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-            <div>Materi saat ini berupa daftar topik awal. Penjelasan lengkap akan ditambahkan pada versi berikutnya.</div>
+          <!-- Peta Kurikulum Lengkap -->
+          <div class="roadmap-box">
+            <button type="button" class="roadmap-toggle" onclick="toggleRoadmap()" aria-expanded="false" id="roadmapToggleBtn">
+              <div>
+                <div style="font-size: 15px; font-weight: 700;">Peta Kurikulum Lengkap (SMA X–XII &amp; 8 Kategori Universitas)</div>
+                <div style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">Lihat struktur jenjang, bab, dan cakupan materi tahap pertama serta tahap berikutnya</div>
+              </div>
+              <svg id="roadmapChevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="roadmapBody" class="roadmap-body"></div>
           </div>
         </section>
 
+        <!-- PAGE: DETAIL MATERI (9 BAGIAN LENGKAP) -->
+        <section id="lesson" class="page">
+          <div class="lesson-nav-bar">
+            <button type="button" class="btn btn-outline btn-sm" onclick="showPage('topics')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              <span>Kembali ke Katalog Materi</span>
+            </button>
+            <div id="lessonQuickActions" class="topic-card-actions"></div>
+          </div>
+          <div id="lessonContainer"></div>
+        </section>
+
+        <!-- PAGE: PROGRES -->
         <section id="progress" class="page">
           <div class="section-header" style="flex-wrap: wrap;">
             <h2 class="section-title">Progres Belajarku</h2>
@@ -1400,12 +1827,13 @@
         </section>
 
         <footer class="site-footer">
-          EduMind AI · Prototipe pendidikan · Belajar dengan memahami proses
+          EduMind AI · Platform pembelajaran matematika terstruktur · Belajar dengan memahami proses
         </footer>
       </main>
     </div>
   </div>
 
+  <!-- Android / Mobile Bottom Navigation -->
   <nav class="bottom-nav" aria-label="Navigasi bawah">
     <button type="button" class="nav-btn-mobile active" data-page="home">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
@@ -1425,6 +1853,7 @@
     </button>
   </nav>
 
+  <!-- Inline Reset Confirmation Modal -->
   <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
     <div class="modal-box">
       <h3 id="resetModalTitle" class="modal-title">Hapus riwayat latihan?</h3>
@@ -1437,35 +1866,597 @@
   </div>
 
   <script>
-    const questions = [
-      { grade: "X", topic: "Eksponen", q: "Berapakah nilai dari 2³ × 2²?", opts: ["16", "24", "32", "64"], a: 2, why: "Gunakan sifat aᵐ × aⁿ = aᵐ⁺ⁿ. Jadi 2³ × 2² = 2⁵ = 32." },
-      { grade: "X", topic: "Eksponen", q: "Nilai dari 5⁰ + 2² adalah ...", opts: ["4", "5", "6", "9"], a: 1, why: "Bilangan bukan nol berpangkat nol bernilai 1. Jadi 5⁰ + 2² = 1 + 4 = 5." },
-      { grade: "X", topic: "Persamaan kuadrat", q: "Akar-akar persamaan x² − 5x + 6 = 0 adalah ...", opts: ["1 dan 6", "−2 dan −3", "2 dan 3", "−1 dan −6"], a: 2, why: "Faktorkan menjadi (x − 2)(x − 3) = 0, sehingga x = 2 atau x = 3." },
-      { grade: "XI", topic: "Matriks", q: "Determinan matriks [[2, 1], [3, 4]] adalah ...", opts: ["5", "8", "11", "−5"], a: 0, why: "Determinan matriks 2×2 adalah ad − bc. Jadi (2×4) − (1×3) = 5." },
-      { grade: "XI", topic: "Matriks", q: "Jika A = [[1, 2], [0, 3]], berapakah elemen baris ke-2 kolom ke-2?", opts: ["0", "1", "2", "3"], a: 3, why: "Baris kedua adalah [0, 3]. Elemen kolom kedua pada baris tersebut adalah 3." },
-      { grade: "XI", topic: "Fungsi invers", q: "Jika f(x) = 2x + 3, maka f⁻¹(x) adalah ...", opts: ["2x − 3", "(x − 3)/2", "(x + 3)/2", "1/(2x + 3)"], a: 1, why: "Misalkan y = 2x + 3. Tukar x dan y: x = 2y + 3. Maka y = (x − 3)/2." },
-      { grade: "XII", topic: "Statistika", q: "Rata-rata dari data 4, 6, 8, 10 adalah ...", opts: ["6", "7", "8", "9"], a: 1, why: "Rata-rata = jumlah data ÷ banyak data = (4+6+8+10) ÷ 4 = 28 ÷ 4 = 7." },
-      { grade: "XII", topic: "Peluang", q: "Sebuah dadu bersisi enam dilempar sekali. Peluang muncul angka genap adalah ...", opts: ["1/6", "1/3", "1/2", "2/3"], a: 2, why: "Angka genap adalah 2, 4, dan 6. Ada 3 hasil yang sesuai dari 6 kemungkinan. Peluang = 3/6 = 1/2." }
+    // =========================================================================
+    // 1. STRUKTUR DATA KONTEN PEMBELAJARAN (MODULAR & EXTENSIBLE)
+    // Hierarki: Jenjang -> Mata Pelajaran -> Kelas/Kategori -> Bab -> Subbab -> Materi
+    // =========================================================================
+    const CURRICULUM_SCOPE = [
+      {
+        jenjang: "SMA",
+        grade: "X",
+        subject: "Matematika Wajib & Dasar SMA",
+        label: "Kelas X",
+        topics: [
+          { name: "Bilangan Real & Eksponen", moduleId: "x-eksponen" },
+          { name: "Logaritma", moduleId: null },
+          { name: "Aljabar & Persamaan Linear", moduleId: null },
+          { name: "Sistem Persamaan Linear", moduleId: null },
+          { name: "Fungsi & Fungsi Kuadrat", moduleId: "x-persamaan-kuadrat" },
+          { name: "Barisan & Deret", moduleId: null },
+          { name: "Trigonometri Dasar", moduleId: "x-trigonometri" },
+          { name: "Geometri, Statistika & Peluang", moduleId: null }
+        ]
+      },
+      {
+        jenjang: "SMA",
+        grade: "XI",
+        subject: "Matematika Lanjutan SMA",
+        label: "Kelas XI",
+        topics: [
+          { name: "Komposisi & Invers Fungsi", moduleId: "xi-fungsi-invers" },
+          { name: "Matriks & Determinan", moduleId: "xi-matriks" },
+          { name: "Transformasi Geometri & Vektor", moduleId: null },
+          { name: "Trigonometri Lanjutan & Polinomial", moduleId: null },
+          { name: "Limit & Turunan Pengantar", moduleId: "xi-limit-turunan" },
+          { name: "Statistika, Kombinatorika & Peluang", moduleId: null }
+        ]
+      },
+      {
+        jenjang: "SMA",
+        grade: "XII",
+        subject: "Matematika Tingkat Akhir & Persiapan Universitas",
+        label: "Kelas XII",
+        topics: [
+          { name: "Limit & Turunan Lanjutan", moduleId: null },
+          { name: "Aplikasi Turunan & Integral", moduleId: "xii-integral" },
+          { name: "Aplikasi Integral", moduleId: "xii-integral" },
+          { name: "Distribusi Peluang & Statistika Inferensial", moduleId: "xii-statistika-peluang" },
+          { name: "Pemodelan Matematika & Persiapan Universitas", moduleId: null }
+        ]
+      },
+      {
+        jenjang: "Universitas",
+        grade: "Universitas",
+        subject: "Pengayaan Matematika Universitas",
+        label: "Pengayaan Universitas (8 Kategori)",
+        topics: [
+          { name: "Real Analysis", moduleId: null },
+          { name: "Linear Algebra", moduleId: "univ-linear-algebra" },
+          { name: "Calculus", moduleId: "univ-calculus" },
+          { name: "Discrete Mathematics", moduleId: null },
+          { name: "Probability and Statistics", moduleId: null },
+          { name: "Number Theory", moduleId: null },
+          { name: "Differential Equations", moduleId: null },
+          { name: "Optimization", moduleId: null }
+        ]
+      }
     ];
 
-    const topicsCatalog = [
-      { grade: "X", topic: "Eksponen", category: "Aljabar", formula: "aᵐ × aⁿ = aᵐ⁺ⁿ", desc: "Sifat-sifat perpangkatan, pangkat nol, negatif, dan rasional." },
-      { grade: "X", topic: "Persamaan kuadrat", category: "Aljabar", formula: "ax² + bx + c = 0", desc: "Akar-akar persamaan, diskriminan, dan pemfaktoran." },
-      { grade: "XI", topic: "Matriks", category: "Aljabar Linear", formula: "det = ad − bc", desc: "Operasi matriks, determinan, dan invers matriks." },
-      { grade: "XI", topic: "Fungsi invers", category: "Fungsi", formula: "y = f(x) ↔ x = f⁻¹(y)", desc: "Menentukan invers, domain, dan range fungsi." },
-      { grade: "XII", topic: "Statistika", category: "Data", formula: "x̄ = Σx / n", desc: "Ukuran pemusatan dan penyebaran data." },
-      { grade: "XII", topic: "Peluang", category: "Kombinatorika", formula: "P(A) = n(A) / n(S)", desc: "Aturan pencacahan dan peluang kejadian." }
+    const LEARNING_MODULES = [
+      {
+        id: "x-eksponen",
+        jenjang: "SMA",
+        subject: "Matematika",
+        grade: "X",
+        bab: "Bilangan Real & Eksponen",
+        subbab: "Sifat-Sifat Eksponen & Pangkat Rasional",
+        topicKey: "Eksponen",
+        title: "Eksponen dan Sifat Perpangkatan",
+        difficulty: "Dasar",
+        summary: "Memahami aturan pangkat bulat positif, pangkat nol, pangkat negatif, dan bentuk akar pada bilangan real.",
+        objectives: [
+          "Menyederhanakan bentuk perkalian dan pembagian bilangan berpangkat menggunakan sifat eksponen.",
+          "Menentukan nilai bilangan real bukan nol berpangkat nol maupun berpangkat negatif.",
+          "Mengubah pangkat rasional menjadi bentuk akar serta menyelesaikan persamaan eksponen sederhana."
+        ],
+        conceptExplanation: [
+          "Eksponen adalah cara ringkas untuk menuliskan perkalian berulang suatu bilangan dengan dirinya sendiri. Jika basis a dikalikan sebanyak n kali (dengan n bilangan asli), bentuknya ditulis sebagai aⁿ.",
+          "Dalam matematika SMA, konsep ini diperluas dari pangkat bulat positif ke pangkat nol, pangkat bulat negatif, dan pangkat rasional agar hukum aljabar tetap konsisten di seluruh himpunan bilangan real positif."
+        ],
+        definitionTheorem: "Definisi & Sifat Dasar: Untuk bilangan real a > 0, b > 0 dan sembarang bilangan rasional m, n berlaku: (1) aᵐ · aⁿ = aᵐ⁺ⁿ, (2) aᵐ / aⁿ = aᵐ⁻ⁿ, (3) (aᵐ)ⁿ = aᵐⁿ, (4) a⁰ = 1 untuk a ≠ 0, dan (5) a⁻ⁿ = 1/aⁿ.",
+        formulas: [
+          { eq: "aᵐ × aⁿ = aᵐ⁺ⁿ", label: "Perkalian basis sama" },
+          { eq: "aᵐ ÷ aⁿ = aᵐ⁻ⁿ", label: "Pembagian basis sama (a ≠ 0)" },
+          { eq: "(aᵐ)ⁿ = aᵐ·ⁿ", label: "Perpangkatan bilangan berpangkat" },
+          { eq: "a^(m/n) = ⁿ√(aᵐ)", label: "Hubungan pangkat rasional dan bentuk akar" }
+        ],
+        formulaUsage: "Identifikasi terlebih dahulu apakah suku-suku memiliki bilangan pokok (basis) yang sama atau pangkat yang sama. Jika basisnya berbeda namun bisa difaktorkan ke basis prima yang sama (misalnya 8 = 2³ dan 27 = 3³), ubah ke basis terkecil sebelum menjumlahkan atau mengurangkan pangkatnya.",
+        example: {
+          problem: "Sederhanakan dan tentukan nilai dari (27^(2/3) × 4^(3/2)) ÷ 2³.",
+          steps: [
+            "Ubah setiap basis menjadi bilangan berpangkat prima: 27 = 3³ dan 4 = 2².",
+            "Substitusi ke bentuk awal: (3³)^(2/3) × (2²)^(3/2) ÷ 2³.",
+            "Gunakan sifat (aᵐ)ⁿ = aᵐ·ⁿ sehingga diperoleh 3^(3×2/3) × 2^(2×3/2) ÷ 2³ = 3² × 2³ ÷ 2³.",
+            "Sederhanakan 2³ ÷ 2³ = 2⁰ = 1, sehingga hasil akhirnya adalah 3² × 1 = 9."
+          ]
+        },
+        selfPractice: [
+          {
+            q: "Tentukan nilai dari 16^(3/4) + 5⁰.",
+            answer: "16^(3/4) = (2⁴)^(3/4) = 2³ = 8, sedangkan 5⁰ = 1. Jadi 8 + 1 = 9."
+          },
+          {
+            q: "Sederhanakan (x⁵ · y⁻²) / (x² · y⁻⁴) untuk x, y ≠ 0.",
+            answer: "x^(5−2) · y^(−2−(−4)) = x³ · y²."
+          }
+        ],
+        enrichment: "Pada tingkat kalkulus universitas, fungsi eksponensial alami f(x) = eˣ menjadi satu-satunya fungsi tak nol yang turunannya sama dengan dirinya sendiri, mendasari model pertumbuhan kontinu, peluruhan radioaktif, dan bunga majemuk kontinu."
+      },
+      {
+        id: "x-persamaan-kuadrat",
+        jenjang: "SMA",
+        subject: "Matematika",
+        grade: "X",
+        bab: "Aljabar & Persamaan Kuadrat",
+        subbab: "Akar-Akar & Diskriminan Persamaan Kuadrat",
+        topicKey: "Persamaan kuadrat",
+        title: "Persamaan Kuadrat dan Diskriminan",
+        difficulty: "Menengah",
+        summary: "Menentukan akar persamaan kuadrat dengan pemfaktoran, rumus ABC, serta menganalisis jenis akar melalui diskriminan.",
+        objectives: [
+          "Menentukan akar-akar persamaan kuadrat ax² + bx + c = 0 melalui pemfaktoran dan rumus kuadratik.",
+          "Menghitung nilai diskriminan D = b² − 4ac untuk mengklasifikasikan sifat akar real.",
+          "Menggunakan hubungan jumlah dan hasil kali akar (rumus Vieta) dalam pemecahan masalah aljabar."
+        ],
+        conceptExplanation: [
+          "Persamaan kuadrat satu variabel adalah persamaan polinomial berderajat dua dengan bentuk baku ax² + bx + c = 0 di mana a ≠ 0. Secara geometris, akarnya merupakan titik potong grafik parabola y = ax² + bx + c dengan sumbu-x.",
+          "Tidak semua persamaan kuadrat memiliki dua akar real yang berbeda; jumlah dan jenis akarnya bergantung pada posisi puncak parabola relatif terhadap sumbu-x yang diukur oleh diskriminan."
+        ],
+        definitionTheorem: "Teorema Diskriminan: Untuk ax² + bx + c = 0 (a, b, c ∈ ℝ, a ≠ 0) dengan D = b² − 4ac: jika D > 0 terdapat dua akar real berbeda; jika D = 0 terdapat satu akar real kembar; jika D < 0 tidak terdapat akar real.",
+        formulas: [
+          { eq: "x₁,₂ = (−b ± √(b² − 4ac)) / (2a)", label: "Rumus kuadratik (ABC)" },
+          { eq: "D = b² − 4ac", label: "Diskriminan persamaan kuadrat" },
+          { eq: "x₁ + x₂ = −b / a", label: "Jumlah kedua akar (Vieta)" },
+          { eq: "x₁ · x₂ = c / a", label: "Hasil kali kedua akar (Vieta)" }
+        ],
+        formulaUsage: "Gunakan pemfaktoran terlebih dahulu jika koefisien a, b, c bilangan bulat kecil dan mudah difaktorkan. Apabila soal menanyakan syarat agar memiliki akar kembar atau selalu positif tanpa perlu mencari nilai akar, langsung gunakan analisis diskriminan D dan tanda koefisien a.",
+        example: {
+          problem: "Tentukan nilai k agar persamaan kuadrat x² − 6x + k = 0 memiliki dua akar real yang sama (kembar), lalu tentukan akarnya.",
+          steps: [
+            "Identifikasi koefisien: a = 1, b = −6, dan c = k.",
+            "Syarat akar real kembar adalah diskriminan D = 0, yaitu b² − 4ac = 0.",
+            "Substitusi nilai: (−6)² − 4(1)(k) = 0 → 36 − 4k = 0 → k = 9.",
+            "Dengan k = 9, persamaan menjadi x² − 6x + 9 = (x − 3)² = 0, sehingga akarnya adalah x = 3."
+          ]
+        },
+        selfPractice: [
+          {
+            q: "Jika α dan β adalah akar dari 2x² − 8x + 6 = 0, tentukan nilai α + β dan α · β.",
+            answer: "α + β = −(−8)/2 = 4, dan α · β = 6/2 = 3."
+          },
+          {
+            q: "Tentukan akar-akar dari x² − 7x + 12 = 0.",
+            answer: "Faktorkan menjadi (x − 3)(x − 4) = 0, sehingga x = 3 atau x = 4."
+          }
+        ],
+        enrichment: "Ketika D < 0, aljabar modern memperluas sistem bilangan real ke bilangan kompleks ℂ dengan mendefinisikan i = √(−1). Menurut Teorema Dasar Aljabar, setiap persamaan polinomial berderajat n selalu memiliki tepat n akar di dalam ℂ."
+      },
+      {
+        id: "x-trigonometri",
+        jenjang: "SMA",
+        subject: "Matematika",
+        grade: "X",
+        bab: "Trigonometri & Geometri",
+        subbab: "Perbandingan Trigonometri Segitiga Siku-Siku",
+        topicKey: "Trigonometri",
+        title: "Perbandingan Trigonometri Dasar",
+        difficulty: "Dasar",
+        summary: "Mengenal rasio sinus, kosinus, dan tangen pada segitiga siku-siku, sudut istimewa, serta identitas Pythagoras.",
+        objectives: [
+          "Menentukan nilai sin θ, cos θ, dan tan θ berdasarkan sisi depan, samping, dan miring segitiga siku-siku.",
+          "Menghitung ekspresi trigonometri yang melibatkan sudut istimewa (0°, 30°, 45°, 60°, 90°).",
+          "Menerapkan identitas dasar sin²θ + cos²θ = 1 dalam pembuktian dan perhitungan sederhana."
+        ],
+        conceptExplanation: [
+          "Trigonometri menghubungkan ukuran sudut dalam segitiga dengan perbandingan panjang sisi-sisinya. Karena segitiga siku-siku dengan sudut lancip θ yang sama selalu sebangun, rasio panjang sisinya bernilai tetap berapapun ukuran segitiganya.",
+          "Konsep perbandingan ini menjadi dasar pengukuran tinggi bangunan tak terjangkau, navigasi sudut elevasi, hingga gelombang periodik dalam fisika."
+        ],
+        definitionTheorem: "Definisi Rasio Siku-Siku & Identitas Pythagoras: Pada segitiga siku-siku dengan sudut lancip θ, sisi depan (de), sisi samping (sa), dan hipotenusa (mi) memenuhi Teorema Pythagoras de² + sa² = mi², yang menurunkan identitas sin²θ + cos²θ = 1.",
+        formulas: [
+          { eq: "sin θ = depan / miring", label: "Definisi sinus" },
+          { eq: "cos θ = samping / miring", label: "Definisi kosinus" },
+          { eq: "tan θ = depan / samping = sin θ / cos θ", label: "Definisi tangen" },
+          { eq: "sin²θ + cos²θ = 1", label: "Identitas trigonometri Pythagoras" }
+        ],
+        formulaUsage: "Pastikan kamu menentukan sisi 'depan' dan 'samping' relatif terhadap sudut θ yang sedang ditinjau, bukan berdasarkan posisi gambar semata. Sisi miring (hipotenusa) selalu berada tepat di depan sudut siku-siku 90°.",
+        example: {
+          problem: "Diketahui segitiga siku-siku dengan sin θ = 3/5 untuk θ sudut lancip. Tentukan nilai cos θ dan tan θ.",
+          steps: [
+            "Dari sin θ = depan / miring = 3/5, misalkan panjang sisi depan = 3 dan sisi miring = 5.",
+            "Gunakan Teorema Pythagoras untuk mencari sisi samping: sa = √(5² − 3²) = √(25 − 9) = √16 = 4.",
+            "Hitung cos θ = samping / miring = 4/5.",
+            "Hitung tan θ = depan / samping = 3/4."
+          ]
+        },
+        selfPractice: [
+          {
+            q: "Berapakah nilai dari sin 30° + cos 60°?",
+            answer: "sin 30° = 1/2 dan cos 60° = 1/2, sehingga 1/2 + 1/2 = 1."
+          },
+          {
+            q: "Jika cos θ = 5/13 untuk sudut lancip θ, tentukan sin θ.",
+            answer: "Sisi depan = √(13² − 5²) = 12, maka sin θ = 12/13."
+          }
+        ],
+        enrichment: "Pada matematika perguruan tinggi, sudut diukur dalam satuan radian dan fungsi sin(x), cos(x) didefinisikan secara analitik melalui lingkaran satuan atau deret pangkat Taylor tak hingga agar dapat diturunkan dan diintegralkan."
+      },
+      {
+        id: "xi-matriks",
+        jenjang: "SMA",
+        subject: "Matematika Lanjutan",
+        grade: "XI",
+        bab: "Matriks & Transformasi Geometri",
+        subbab: "Determinan & Invers Matriks 2×2",
+        topicKey: "Matriks",
+        title: "Operasi, Determinan, dan Invers Matriks",
+        difficulty: "Menengah",
+        summary: "Menguasai operasi aljabar matriks, penghitungan determinan ordo 2×2, kondisi matriks singular, serta invers matriks.",
+        objectives: [
+          "Mengidentifikasi elemen baris dan kolom pada matriks berordo m × n.",
+          "Menghitung determinan matriks persegi 2×2 dan menentukan apakah matriks memiliki invers.",
+          "Menentukan invers matriks A⁻¹ dan menggunakannya untuk menyelesaikan sistem persamaan linear."
+        ],
+        conceptExplanation: [
+          "Matriks adalah susunan bilangan berbentuk persegi panjang yang diatur menurut baris dan kolom. Matriks memadatkan sekumpulan persamaan linear menjadi satu objek aljabar tunggal yang ringkas.",
+          "Determinan merupakan skalar khusus yang merangkum apakah suatu matriks dapat dibalik (invertibel). Jika determinannya nol, informasi dalam sistem persamaan saling bergantung dan tidak memiliki solusi unik."
+        ],
+        definitionTheorem: "Teorema Keterbalikan Matriks 2×2: Matriks A = [[a, b], [c, d]] memiliki invers A⁻¹ jika dan hanya jika determinannya det(A) = ad − bc ≠ 0. Jika det(A) = 0, matriks disebut singular.",
+        formulas: [
+          { eq: "det(A) = ad − bc", label: "Determinan matriks A = [[a, b], [c, d]]" },
+          { eq: "A⁻¹ = (1 / det(A)) · [[d, −b], [−c, a]]", label: "Invers matriks ordo 2×2" },
+          { eq: "A · A⁻¹ = A⁻¹ · A = I", label: "Sifat identitas perkalian matriks" }
+        ],
+        formulaUsage: "Saat menghitung invers matriks 2×2, tukar posisi elemen diagonal utama (a dan d), ubah tanda elemen diagonal sekunder (b menjadi −b dan c menjadi −c), lalu bagi seluruh entri dengan det(A). Selalu cek perkalian A · A⁻¹ = I untuk memverifikasi jawaban.",
+        example: {
+          problem: "Tentukan invers dari matriks A = [[3, 2], [4, 3]].",
+          steps: [
+            "Hitung determinan: det(A) = (3 × 3) − (2 × 4) = 9 − 8 = 1.",
+            "Karena det(A) = 1 ≠ 0, matriks A memiliki invers.",
+            "Bentuk adjoin 2×2 dengan menukar diagonal utama dan menegatifkan diagonal lain: [[3, −2], [−4, 3]].",
+            "Kalikan dengan 1/det(A) = 1/1, diperoleh A⁻¹ = [[3, −2], [−4, 3]]."
+          ]
+        },
+        selfPractice: [
+          {
+            q: "Tentukan nilai k agar matriks [[k, 2], [3, 6]] merupakan matriks singular.",
+            answer: "Syarat singular det = 0 → 6k − (2×3) = 0 → 6k = 6 → k = 1."
+          },
+          {
+            q: "Hitung determinan matriks [[5, 2], [1, 4]].",
+            answer: "(5 × 4) − (2 × 1) = 20 − 2 = 18."
+          }
+        ],
+        enrichment: "Dalam Aljabar Linear universitas, nilai mutlak |det(A)| merepresentasikan faktor skala perubahan luas (di ℝ²) atau volume (di ℝ³) ketika ruang ditransformasikan secara linear oleh matriks A."
+      },
+      {
+        id: "xi-fungsi-invers",
+        jenjang: "SMA",
+        subject: "Matematika Lanjutan",
+        grade: "XI",
+        bab: "Fungsi Lanjutan",
+        subbab: "Komposisi & Fungsi Invers",
+        topicKey: "Fungsi invers",
+        title: "Komposisi Fungsi dan Fungsi Invers",
+        difficulty: "Menengah",
+        summary: "Memahami penggabungan dua fungsi melalui komposisi (f ∘ g)(x) dan membalik pemetaan melalui fungsi invers f⁻¹(x).",
+        objectives: [
+          "Menghitung nilai dan rumus fungsi komposisi (f ∘ g)(x) serta memahami sifat ketidakkomutatifannya.",
+          "Menjelaskan syarat bijektif (korespondensi satu-satu) agar suatu fungsi mempunyai invers.",
+          "Menentukan rumus f⁻¹(x) dari fungsi linear dan rasional sederhana beserta domainnya."
+        ],
+        conceptExplanation: [
+          "Komposisi fungsi bekerja seperti rangkaian dua mesin berurutan: masukan x diproses lebih dulu oleh fungsi dalam g untuk menghasilkan g(x), lalu keluaran itu menjadi masukan bagi fungsi luar f.",
+          "Sebaliknya, fungsi invers f⁻¹ melakukan proses balik: memetakan keluaran y kembali tepat ke masukan asalnya x."
+        ],
+        definitionTheorem: "Syarat Eksistensi Invers: Sebuah fungsi f: A → B memiliki fungsi invers f⁻¹: B → A jika dan hanya jika f bersifat bijektif (injektif/satu-satu dan surjektif/onto). Secara grafis, kurva f dan f⁻¹ simetris terhadap garis y = x.",
+        formulas: [
+          { eq: "(f ∘ g)(x) = f(g(x))", label: "Definisi komposisi fungsi" },
+          { eq: "y = f(x)  ⇔  x = f⁻¹(y)", label: "Hubungan dasar fungsi invers" },
+          { eq: "(f ∘ f⁻¹)(x) = x", label: "Identitas komposisi dengan invers" },
+          { eq: "f(x) = (ax + b)/(cx + d) ⇒ f⁻¹(x) = (−dx + b)/(cx − a)", label: "Invers fungsi pecahan linear" }
+        ],
+        formulaUsage: "Untuk mencari f⁻¹(x), tuliskan y = f(x), nyatakan x dalam suku-suku y melalui manipulasi aljabar, lalu ganti kembali huruf y dengan x. Perhatikan bahwa (f ∘ g)⁻¹(x) = (g⁻¹ ∘ f⁻¹)(x) (urutan berbalik).",
+        example: {
+          problem: "Diketahui f(x) = 2x + 3 dan g(x) = x − 1. Tentukan (f ∘ g)(x) dan f⁻¹(x).",
+          steps: [
+            "Hitung komposisi: (f ∘ g)(x) = f(g(x)) = f(x − 1) = 2(x − 1) + 3 = 2x + 1.",
+            "Untuk mencari f⁻¹(x), misalkan y = 2x + 3.",
+            "Pindahkan konstanta dan selesaikan untuk x: y − 3 = 2x → x = (y − 3) / 2.",
+            "Ganti variabel y menjadi x sehingga diperoleh f⁻¹(x) = (x − 3) / 2."
+          ]
+        },
+        selfPractice: [
+          {
+            q: "Jika f(x) = 3x − 6, tentukan f⁻¹(9).",
+            answer: "f⁻¹(x) = (x + 6)/3, maka f⁻¹(9) = (9 + 6)/3 = 5."
+          },
+          {
+            q: "Jika (f ∘ g)(x) = 4x − 5 dan g(x) = 2x + 1, tentukan f(3).",
+            answer: "Agar g(x) = 3 maka 2x + 1 = 3 → x = 1. Jadi f(3) = f(g(1)) = 4(1) − 5 = −1."
+          }
+        ],
+        enrichment: "Pada Kalkulus tingkat lanjut, Teorema Fungsi Invers menyatakan bahwa jika f terdiferensialkan dan f'(x₀) ≠ 0, maka inversnya juga terdiferensialkan dengan (f⁻¹)'(f(x₀)) = 1 / f'(x₀)."
+      },
+      {
+        id: "xi-limit-turunan",
+        jenjang: "SMA",
+        subject: "Matematika Lanjutan",
+        grade: "XI",
+        bab: "Polinomial, Limit & Turunan Pengantar",
+        subbab: "Limit Aljabar & Konsep Turunan",
+        topicKey: "Limit & Turunan",
+        title: "Limit Fungsi Aljabar dan Turunan Pengantar",
+        difficulty: "Analisis",
+        summary: "Memahami pendekatan nilai fungsi di sekitar titik melalui limit serta menafsirkan turunan sebagai laju perubahan sesaat.",
+        objectives: [
+          "Menentukan nilai limit fungsi aljabar dengan substitusi langsung maupun pemfaktoran bentuk tak tentu 0/0.",
+          "Menjelaskan definisi turunan f'(x) sebagai limit gradien tali busur ketika h → 0.",
+          "Menghitung turunan pertama fungsi polinomial sederhana menggunakan aturan pangkat."
+        ],
+        conceptExplanation: [
+          "Limit menjawab pertanyaan: ke nilai manakah f(x) mendekat ketika x semakin dekat ke c, bahkan jika f(c) sendiri tidak terdefinisi? Gagasan ini penting saat kita mengevaluasi rasio 0/0 pada kecepatan sesaat.",
+          "Turunan f'(x) adalah limit dari perbandingan perubahan nilai fungsi terhadap perubahan masukan saat selisih masukan mendekati nol, yang secara geometris sama dengan gradien garis singgung kurva."
+        ],
+        definitionTheorem: "Definisi Turunan: Turunan fungsi f pada titik x didefinisikan oleh f'(x) = lim_{h→0} [f(x + h) − f(x)] / h, asalkan limit tersebut ada dan bernilai hingga.",
+        formulas: [
+          { eq: "lim_{x→c} f(x) = L", label: "Notasi nilai limit mendekati c" },
+          { eq: "f'(x) = lim_{h→0} (f(x+h) − f(x)) / h", label: "Definisi limit turunan pertama" },
+          { eq: "d/dx (xⁿ) = n · xⁿ⁻¹", label: "Aturan pangkat turunan polinomial" }
+        ],
+        formulaUsage: "Saat menghitung limit di titik c, selalu coba substitusi langsung terlebih dahulu. Jika hasilnya bilangan real terdefinisi, itulah nilainya. Hanya jika muncul bentuk tak tentu 0/0, lakukan pemfaktoran atau perkalian sekawan untuk mencoret pembuat nol.",
+        example: {
+          problem: "Hitung nilai lim_{x→2} (x² − 4) / (x − 2) dan tentukan turunan dari f(x) = x³ − 5x.",
+          steps: [
+            "Substitusi x = 2 pada (x² − 4)/(x − 2) menghasilkan 0/0 (bentuk tak tentu).",
+            "Faktorkan pembilang: x² − 4 = (x − 2)(x + 2).",
+            "Untuk x ≠ 2, coret faktor (x − 2) sehingga tersisa lim_{x→2} (x + 2) = 2 + 2 = 4.",
+            "Untuk turunan f(x) = x³ − 5x, terapkan aturan pangkat tiap suku: f'(x) = 3x² − 5."
+          ]
+        },
+        selfPractice: [
+          {
+            q: "Hitung nilai lim_{x→3} (x² − 9) / (x − 3).",
+            answer: "Faktorkan pembilang menjadi (x − 3)(x + 3), coret (x − 3), lalu substitusi x = 3 → 3 + 3 = 6."
+          },
+          {
+            q: "Jika f(x) = 4x² + 3x − 7, berapakah f'(2)?",
+            answer: "f'(x) = 8x + 3, maka f'(2) = 8(2) + 3 = 19."
+          }
+        ],
+        enrichment: "Dalam Analisis Real universitas, limit dirumuskan secara ketat tanpa kata 'mendekat' melalui definisi epsilon-delta (ε-δ): untuk setiap ε > 0 terdapat δ > 0 sehingga 0 < |x − c| < δ berakibat |f(x) − L| < ε."
+      },
+      {
+        id: "xii-integral",
+        jenjang: "SMA",
+        subject: "Matematika",
+        grade: "XII",
+        bab: "Kalkulus Lanjutan: Turunan & Integral",
+        subbab: "Integral Tak Tentu, Integral Tentu & Luas Daerah",
+        topicKey: "Integral",
+        title: "Integral dan Aplikasinya pada Luas Daerah",
+        difficulty: "HOTS",
+        summary: "Menghubungkan integral sebagai anti-turunan dan akumulasi luas daerah di bawah kurva melalui Teorema Dasar Kalkulus.",
+        objectives: [
+          "Menentukan anti-turunan (integral tak tentu) dari fungsi polinomial aljabar.",
+          "Menghitung nilai integral tentu pada selang tertutup [a, b] menggunakan Teorema Dasar Kalkulus.",
+          "Menafsirkan integral tentu untuk menghitung luas daerah yang dibatasi kurva dan sumbu-x."
+        ],
+        conceptExplanation: [
+          "Jika turunan mengukur laju perubahan sesaat dari suatu besaran, maka integral melakukan proses kebalikannya: mengakumulasi seluruh perubahan kecil untuk mendapatkan total perubahan atau luas daerah.",
+          "Teorema Dasar Kalkulus menjembatani dua gagasan tersebut dengan membuktikan bahwa luas daerah di bawah kurva kontinu f(x) dari a sampai b dapat dihitung langsung dari selisih nilai anti-turunannya F(b) − F(a)."
+        ],
+        definitionTheorem: "Teorema Dasar Kalkulus: Jika f kontinu pada [a, b] dan F adalah sembarang anti-turunan dari f (yaitu F'(x) = f(x)), maka ∫ₐᵇ f(x) dx = F(b) − F(a).",
+        formulas: [
+          { eq: "∫ xⁿ dx = (1/(n+1)) xⁿ⁺¹ + C  (n ≠ −1)", label: "Integral tak tentu aturan pangkat" },
+          { eq: "∫ₐᵇ f(x) dx = F(b) − F(a)", label: "Integral tentu (Teorema Dasar Kalkulus)" },
+          { eq: "L = ∫ₐᵇ |f(x)| dx", label: "Luas daerah antara kurva dan sumbu-x" }
+        ],
+        formulaUsage: "Jangan lupa menambahkan konstanta + C pada integral tak tentu, sedangkan pada integral tentu konstanta C saling menghilangkan saat F(b) − F(a). Jika menghitung luas daerah yang sebagian berada di bawah sumbu-x, pisahkan batas integral dan beri tanda negatif pada bagian di bawah sumbu-x.",
+        example: {
+          problem: "Hitung nilai dari ∫₀² (3x² + 2x) dx.",
+          steps: [
+            "Cari anti-turunan suku demi suku: ∫ 3x² dx = 3 · (x³/3) = x³, dan ∫ 2x dx = 2 · (x²/2) = x².",
+            "Diperoleh fungsi anti-turunan F(x) = x³ + x².",
+            "Evaluasi pada batas atas x = 2: F(2) = 2³ + 2² = 8 + 4 = 12.",
+            "Evaluasi pada batas bawah x = 0: F(0) = 0³ + 0² = 0. Jadi hasilnya 12 − 0 = 12."
+          ]
+        },
+        selfPractice: [
+          {
+            q: "Tentukan hasil dari ∫ (6x² − 4x + 1) dx.",
+            answer: "2x³ − 2x² + x + C."
+          },
+          {
+            q: "Hitung nilai ∫₁³ 2x dx.",
+            answer: "[x²]₁³ = 3² − 1² = 9 − 1 = 8."
+          }
+        ],
+        enrichment: "Pada Kalkulus universitas, integral tentu didefinisikan dari limit jumlah Riemann ketika lebar partisi Δx → 0. Konsep ini kemudian diperluas menjadi integral lipat dua/tiga, integral garis, dan integral Lebesgue."
+      },
+      {
+        id: "xii-statistika-peluang",
+        jenjang: "SMA",
+        subject: "Matematika",
+        grade: "XII",
+        bab: "Statistika Inferensial & Peluang",
+        subbab: "Ukuran Pemusatan, Penyebaran & Peluang Kejadian",
+        topicKey: "Statistika",
+        title: "Statistika Data dan Aturan Peluang",
+        difficulty: "Menengah",
+        summary: "Menganalisis ringkasan numerik data (mean, ragam, simpangan baku) serta menghitung peluang kejadian acak.",
+        objectives: [
+          "Menghitung rata-rata (mean), median, dan ukuran penyebaran data tunggal.",
+          "Menentukan ruang sampel n(S) dan banyak anggota kejadian n(A) pada percobaan acak.",
+          "Menghitung peluang kejadian P(A) serta peluang komplemen P(Aᶜ) = 1 − P(A)."
+        ],
+        conceptExplanation: [
+          "Statistika deskriptif meringkas sekumpulan data agar mudah dibandingkan melalui ukuran pemusatan (rata-rata, median) dan ukuran penyebaran (varians, simpangan baku) yang menunjukkan seberapa jauh data tersebar dari rata-ratanya.",
+          "Teori peluang menyediakan kerangka matematis untuk mengukur tingkat kemungkinan terjadinya suatu peristiwa sebelum percobaan dilakukan."
+        ],
+        definitionTheorem: "Aksioma Peluang Klasik: Jika ruang sampel S memiliki n(S) hasil yang berpeluang sama dan kejadian A ⊆ S memiliki n(A) anggota, maka peluang kejadian A adalah P(A) = n(A) / n(S) dengan 0 ≤ P(A) ≤ 1.",
+        formulas: [
+          { eq: "x̄ = (x₁ + x₂ + ... + xₙ) / n", label: "Rata-rata hitung (mean)" },
+          { eq: "s² = Σ(xᵢ − x̄)² / n", label: "Ragam (varians) data populasi/tunggal" },
+          { eq: "P(A) = n(A) / n(S)", label: "Peluang klasik kejadian A" },
+          { eq: "P(Aᶜ) = 1 − P(A)", label: "Peluang komplemen kejadian A" }
+        ],
+        formulaUsage: "Saat menghadapi soal peluang dengan kata kunci 'paling sedikit satu' (setidaknya satu), sering kali jauh lebih cepat menghitung peluang komplemennya (tidak ada satupun) lalu mengurangkannya dari 1.",
+        example: {
+          problem: "Diberikan data 4, 6, 8, 10. Tentukan rata-rata dan ragamnya (s²).",
+          steps: [
+            "Hitung rata-rata: x̄ = (4 + 6 + 8 + 10) / 4 = 28 / 4 = 7.",
+            "Hitung kuadrat selisih tiap data terhadap x̄ = 7: (4−7)² = 9, (6−7)² = 1, (8−7)² = 1, (10−7)² = 9.",
+            "Jumlahkan kuadrat selisih: 9 + 1 + 1 + 9 = 20.",
+            "Bagi dengan banyak data n = 4: ragam s² = 20 / 4 = 5."
+          ]
+        },
+        selfPractice: [
+          {
+            q: "Dua koin seimbang dilempar bersamaan. Berapakah peluang muncul minimal satu gambar?",
+            answer: "Komplemennya adalah keduanya angka: P(AA) = 1/4. Jadi peluang minimal satu gambar = 1 − 1/4 = 3/4."
+          },
+          {
+            q: "Rata-rata 5 bilangan adalah 12. Jika ditambah satu bilangan lagi, rata-ratanya menjadi 13. Berapakah bilangan keenam tersebut?",
+            answer: "Jumlah 5 bilangan = 60, jumlah 6 bilangan = 6 × 13 = 78. Bilangan keenam = 78 − 60 = 18."
+          }
+        ],
+        enrichment: "Dalam Probabilitas dan Statistika universitas, Hukum Bilangan Besar (Law of Large Numbers) membuktikan bahwa frekuensi relatif hasil percobaan berulang akan konvergen menuju nilai peluang teoretisnya seiring jumlah percobaan mendekati tak hingga."
+      },
+      {
+        id: "univ-calculus",
+        jenjang: "Universitas",
+        subject: "Pengayaan Matematika Universitas",
+        grade: "Universitas",
+        bab: "Calculus",
+        subbab: "Teorema Nilai Rata-Rata & Integral Tak Wajar",
+        topicKey: "Calculus",
+        title: "Teorema Nilai Rata-Rata (MVT) & Integral Tak Wajar",
+        difficulty: "Pengayaan universitas",
+        summary: "Pengayaan kalkulus tingkat pertama universitas mengenai Mean Value Theorem serta kekonvergenan integral pada selang tak hingga.",
+        objectives: [
+          "Memverifikasi hipotesis kekontinuan dan keterdiferensialan pada Teorema Nilai Rata-Rata.",
+          "Menentukan titik c ∈ (a, b) di mana laju perubahan sesaat sama dengan laju perubahan rata-rata.",
+          "Mengevaluasi integral tak wajar tipe-1 menggunakan limit menuju tak hingga."
+        ],
+        conceptExplanation: [
+          "Di SMA, turunan dan integral sering digunakan secara prosedural. Pada Kalkulus tingkat universitas, fokus bergeser ke pembuktian sifat global fungsi melalui teorema eksistensi seperti Teorema Rolle dan Teorema Nilai Rata-Rata (Mean Value Theorem).",
+          "Selain itu, integral diperluas dari selang terbatas [a, b] ke selang tak terbatas [a, ∞) melalui limit—yang ternyata luas daerah tak berujung dapat tetap bernilai hingga (konvergen)."
+        ],
+        definitionTheorem: "Teorema Nilai Rata-Rata (MVT): Jika f kontinu pada [a, b] dan terdiferensialkan pada (a, b), maka terdapat paling sedikit satu titik c ∈ (a, b) sehingga f'(c) = [f(b) − f(a)] / (b − a).",
+        formulas: [
+          { eq: "f'(c) = (f(b) − f(a)) / (b − a)", label: "Persamaan Teorema Nilai Rata-Rata" },
+          { eq: "∫ₐ^∞ f(x) dx = lim_{t→∞} ∫ₐᵗ f(x) dx", label: "Definisi integral tak wajar tipe-1" },
+          { eq: "∫₁^∞ (1 / xᵖ) dx konvergen ⇔ p > 1", label: "Uji p-integral pada [1, ∞)" }
+        ],
+        formulaUsage: "Sebelum menerapkan MVT, periksa dua syarat wajib: apakah f kontinu di seluruh [a, b] termasuk ujungnya, dan apakah f punya turunan di setiap titik dalam (a, b) (tidak ada sudut tajam atau garis singgung vertikal). Untuk integral tak wajar, ganti batas ∞ dengan variabel t lalu ambil limit t → ∞ setelah mengintegralkan.",
+        example: {
+          problem: "Diketahui f(x) = x² pada selang [1, 3]. Tentukan nilai c ∈ (1, 3) yang memenuhi Teorema Nilai Rata-Rata.",
+          steps: [
+            "Karena f(x) = x² adalah polinomial, f kontinu pada [1, 3] dan terdiferensialkan pada (1, 3).",
+            "Hitung laju perubahan rata-rata: (f(3) − f(1)) / (3 − 1) = (9 − 1) / 2 = 4.",
+            "Tentukan turunan pertama: f'(x) = 2x, sehingga f'(c) = 2c.",
+            "Samakan f'(c) = 4 → 2c = 4 → c = 2, dan memang 2 ∈ (1, 3)."
+          ]
+        },
+        selfPractice: [
+          {
+            q: "Hitung nilai integral tak wajar ∫₁^∞ (1 / x²) dx.",
+            answer: "lim_{t→∞} [−1/x]₁ᵗ = lim_{t→∞} (−1/t + 1) = 0 + 1 = 1 (konvergen)."
+          }
+        ],
+        enrichment: "Teorema Nilai Rata-Rata merupakan batu loncatan utama untuk membuktikan Teorema Taylor (ekspansi fungsi halus menjadi polinomial berderajat tinggi dengan galat terkontrol) serta membuktikan bahwa fungsi dengan f'(x) = 0 di seluruh selang pastilah konstan."
+      },
+      {
+        id: "univ-linear-algebra",
+        jenjang: "Universitas",
+        subject: "Pengayaan Matematika Universitas",
+        grade: "Universitas",
+        bab: "Linear Algebra",
+        subbab: "Nilai Eigen (Eigenvalues) & Vektor Eigen",
+        topicKey: "Linear Algebra",
+        title: "Nilai Eigen dan Vektor Eigen Matriks",
+        difficulty: "Pengayaan universitas",
+        summary: "Memahami arah invarian suatu transformasi linear melalui persamaan karakteristik det(A − λI) = 0.",
+        objectives: [
+          "Memahami makna geometris vektor eigen sebagai vektor tak nol yang arahnya tidak berubah oleh transformasi matriks A.",
+          "Menyusun persamaan karakteristik det(A − λI) = 0 untuk matriks 2×2.",
+          "Menghitung nilai eigen (λ) dan basis ruang eigen (vektor eigen) yang bersesuaian."
+        ],
+        conceptExplanation: [
+          "Ketika matriks persegi A dikalikan dengan sembarang vektor v, umumnya arah vektor tersebut berputar sekaligus berubah panjang. Namun, terdapat vektor-vektor khusus tak nol yang arahnya tetap berada di garis yang sama—hanya diregangkan atau dibalik oleh faktor skalar λ.",
+          "Vektor khusus ini disebut vektor eigen (eigenvector), dan faktor skalanya disebut nilai eigen (eigenvalue)."
+        ],
+        definitionTheorem: "Definisi Nilai Eigen & Vektor Eigen: Untuk matriks persegi A berukuran n × n, skalar λ disebut nilai eigen dari A jika terdapat vektor tak nol v ∈ ℝⁿ (atau ℂⁿ) sedemikian hingga Av = λv. Nilai λ merupakan akar dari polinomial karakteristik det(A − λI) = 0.",
+        formulas: [
+          { eq: "A · v = λ · v  (v ≠ 0)", label: "Persamaan definisi eigen" },
+          { eq: "det(A − λI) = 0", label: "Persamaan karakteristik" },
+          { eq: "(A − λI) v = 0", label: "Sistem homogen mencari vektor eigen" }
+        ],
+        formulaUsage: "Untuk matriks segitiga atas atau segitiga bawah (termasuk matriks diagonal), nilai eigennya dapat langsung dibaca pada elemen-elemen diagonal utamanya tanpa perlu menjabarkan determinan secara penuh.",
+        example: {
+          problem: "Tentukan nilai-nilai eigen dari matriks A = [[4, 1], [0, 2]].",
+          steps: [
+            "Bentuk matriks A − λI = [[4 − λ, 1], [0, 2 − λ]].",
+            "Hitung determinannya: det(A − λI) = (4 − λ)(2 − λ) − (1)(0) = (4 − λ)(2 − λ).",
+            "Buat sama dengan nol: (4 − λ)(2 − λ) = 0.",
+            "Diperoleh nilai eigen matriks A adalah λ₁ = 4 dan λ₂ = 2."
+          ]
+        },
+        selfPractice: [
+          {
+            q: "Tentukan nilai eigen dari matriks diagonal D = [[5, 0], [0, −3]].",
+            answer: "det(D − λI) = (5 − λ)(−3 − λ) = 0, sehingga nilai eigennya adalah λ = 5 dan λ = −3."
+          }
+        ],
+        enrichment: "Nilai eigen dan vektor eigen mendasari teknik diagonalisasi matriks A = PDP⁻¹ untuk menghitung pangkat matriks berorde besar dengan cepat, stabilitas sistem persamaan diferensial, algoritma PageRank, serta Principal Component Analysis (PCA) dalam sains data."
+      }
+    ];
+
+    // =========================================================================
+    // 2. BANK SOAL TERKATEGORISASI (6 KATEGORI KESULITAN)
+    // Mempertahankan seluruh 8 soal asli + soal tambahan dengan kunci & pembahasan
+    // =========================================================================
+    const questions = [
+      { id: "q1", jenjang: "SMA", grade: "X", bab: "Bilangan Real & Eksponen", subbab: "Sifat Eksponen", topic: "Eksponen", difficulty: "Dasar", q: "Berapakah nilai dari 2³ × 2²?", opts: ["16", "24", "32", "64"], a: 2, why: "Gunakan sifat aᵐ × aⁿ = aᵐ⁺ⁿ. Jadi 2³ × 2² = 2⁵ = 32." },
+      { id: "q2", jenjang: "SMA", grade: "X", bab: "Bilangan Real & Eksponen", subbab: "Pangkat Nol", topic: "Eksponen", difficulty: "Dasar", q: "Nilai dari 5⁰ + 2² adalah ...", opts: ["4", "5", "6", "9"], a: 1, why: "Bilangan bukan nol berpangkat nol bernilai 1. Jadi 5⁰ + 2² = 1 + 4 = 5." },
+      { id: "q3", jenjang: "SMA", grade: "X", bab: "Aljabar & Persamaan Kuadrat", subbab: "Akar Persamaan", topic: "Persamaan kuadrat", difficulty: "Dasar", q: "Akar-akar persamaan x² − 5x + 6 = 0 adalah ...", opts: ["1 dan 6", "−2 dan −3", "2 dan 3", "−1 dan −6"], a: 2, why: "Faktorkan menjadi (x − 2)(x − 3) = 0, sehingga x = 2 atau x = 3." },
+      { id: "q4", jenjang: "SMA", grade: "XI", bab: "Matriks & Transformasi Geometri", subbab: "Determinan Matriks", topic: "Matriks", difficulty: "Menengah", q: "Determinan matriks [[2, 1], [3, 4]] adalah ...", opts: ["5", "8", "11", "−5"], a: 0, why: "Determinan matriks 2×2 adalah ad − bc. Jadi (2×4) − (1×3) = 5." },
+      { id: "q5", jenjang: "SMA", grade: "XI", bab: "Matriks & Transformasi Geometri", subbab: "Notasi Matriks", topic: "Matriks", difficulty: "Dasar", q: "Jika A = [[1, 2], [0, 3]], berapakah elemen baris ke-2 kolom ke-2?", opts: ["0", "1", "2", "3"], a: 3, why: "Baris kedua adalah [0, 3]. Elemen kolom kedua pada baris tersebut adalah 3." },
+      { id: "q6", jenjang: "SMA", grade: "XI", bab: "Fungsi Lanjutan", subbab: "Fungsi Invers", topic: "Fungsi invers", difficulty: "Menengah", q: "Jika f(x) = 2x + 3, maka f⁻¹(x) adalah ...", opts: ["2x − 3", "(x − 3)/2", "(x + 3)/2", "1/(2x + 3)"], a: 1, why: "Misalkan y = 2x + 3. Tukar x dan y: x = 2y + 3. Maka y = (x − 3)/2." },
+      { id: "q7", jenjang: "SMA", grade: "XII", bab: "Statistika Inferensial & Peluang", subbab: "Ukuran Pemusatan", topic: "Statistika", difficulty: "Dasar", q: "Rata-rata dari data 4, 6, 8, 10 adalah ...", opts: ["6", "7", "8", "9"], a: 1, why: "Rata-rata = jumlah data ÷ banyak data = (4+6+8+10) ÷ 4 = 28 ÷ 4 = 7." },
+      { id: "q8", jenjang: "SMA", grade: "XII", bab: "Statistika Inferensial & Peluang", subbab: "Peluang Klasik", topic: "Peluang", difficulty: "Dasar", q: "Sebuah dadu bersisi enam dilempar sekali. Peluang muncul angka genap adalah ...", opts: ["1/6", "1/3", "1/2", "2/3"], a: 2, why: "Angka genap adalah 2, 4, dan 6. Ada 3 hasil yang sesuai dari 6 kemungkinan. Peluang = 3/6 = 1/2." },
+      // Tambahan Bank Soal Terkategorisasi
+      { id: "q9", jenjang: "SMA", grade: "X", bab: "Bilangan Real & Eksponen", subbab: "Pangkat Rasional", topic: "Eksponen", difficulty: "Menengah", q: "Nilai dari 27^(2/3) adalah ...", opts: ["3", "6", "9", "18"], a: 2, why: "Ubah 27 menjadi 3³. Maka 27^(2/3) = (3³)^(2/3) = 3² = 9." },
+      { id: "q10", jenjang: "SMA", grade: "X", bab: "Trigonometri & Geometri", subbab: "Sudut Istimewa", topic: "Trigonometri", difficulty: "Dasar", q: "Nilai dari sin 30° + cos 60° adalah ...", opts: ["0", "1/2", "1", "√3"], a: 2, why: "sin 30° = 1/2 dan cos 60° = 1/2, sehingga 1/2 + 1/2 = 1." },
+      { id: "q11", jenjang: "SMA", grade: "X", bab: "Aljabar & Persamaan Kuadrat", subbab: "Diskriminan", topic: "Persamaan kuadrat", difficulty: "Analisis", q: "Agar persamaan x² − 6x + k = 0 memiliki dua akar real yang sama, nilai k harus sama dengan ...", opts: ["3", "6", "9", "12"], a: 2, why: "Syarat akar kembar adalah D = b² − 4ac = 0. Jadi (−6)² − 4(1)(k) = 0 → 36 − 4k = 0 → k = 9." },
+      { id: "q12", jenjang: "SMA", grade: "X", bab: "Bilangan Real & Eksponen", subbab: "Persamaan Eksponen", topic: "Eksponen", difficulty: "HOTS", q: "Jika 2ˣ = 5, berapakah nilai dari 2ˣ⁺² + 2ˣ⁻¹?", opts: ["12,5", "20", "22,5", "25"], a: 2, why: "Gunakan sifat eksponen: 2ˣ⁺² + 2ˣ⁻¹ = 2ˣ·2² + 2ˣ·2⁻¹ = 5(4) + 5(1/2) = 20 + 2,5 = 22,5." },
+      { id: "q13", jenjang: "SMA", grade: "X", bab: "Aljabar & Persamaan Kuadrat", subbab: "Identitas Aljabar", topic: "Persamaan kuadrat", difficulty: "Olimpiade", q: "Jika x + 1/x = 3 untuk x ≠ 0, berapakah nilai dari x³ + 1/x³?", opts: ["9", "18", "24", "27"], a: 1, why: "Gunakan (x + 1/x)³ = x³ + 1/x³ + 3(x + 1/x). Substitusi x + 1/x = 3 → 27 = x³ + 1/x³ + 9 → x³ + 1/x³ = 18." },
+      { id: "q14", jenjang: "SMA", grade: "XI", bab: "Matriks & Transformasi Geometri", subbab: "Matriks Singular", topic: "Matriks", difficulty: "Analisis", q: "Diketahui matriks A = [[k, 2], [3, 6]] merupakan matriks singular. Nilai k adalah ...", opts: ["1", "2", "3", "4"], a: 0, why: "Matriks singular memiliki determinan nol: 6k − (2×3) = 0 → 6k = 6 → k = 1." },
+      { id: "q15", jenjang: "SMA", grade: "XI", bab: "Fungsi Lanjutan", subbab: "Komposisi Fungsi", topic: "Fungsi invers", difficulty: "HOTS", q: "Diketahui (f ∘ g)(x) = 4x − 5 dan g(x) = 2x + 1. Berapakah nilai f(3)?", opts: ["−1", "1", "3", "7"], a: 0, why: "Kita butuh g(x) = 3 → 2x + 1 = 3 → x = 1. Maka f(3) = f(g(1)) = 4(1) − 5 = −1." },
+      { id: "q16", jenjang: "SMA", grade: "XI", bab: "Polinomial, Limit & Turunan Pengantar", subbab: "Limit Aljabar", topic: "Limit & Turunan", difficulty: "Analisis", q: "Nilai dari lim_{x→2} (x² − 4) / (x − 2) adalah ...", opts: ["0", "2", "4", "Tidak ada"], a: 2, why: "Faktorkan pembilang menjadi (x − 2)(x + 2). Untuk x ≠ 2, sederhanakan menjadi lim_{x→2} (x + 2) = 4." },
+      { id: "q17", jenjang: "SMA", grade: "XII", bab: "Kalkulus Lanjutan: Turunan & Integral", subbab: "Integral Tentu", topic: "Integral", difficulty: "HOTS", q: "Nilai dari ∫₀² (3x² + 2x) dx adalah ...", opts: ["8", "10", "12", "14"], a: 2, why: "Anti-turunannya adalah F(x) = x³ + x². Maka F(2) − F(0) = (8 + 4) − 0 = 12." },
+      { id: "q18", jenjang: "SMA", grade: "XII", bab: "Statistika Inferensial & Peluang", subbab: "Aturan Pencacahan", topic: "Peluang", difficulty: "Olimpiade", q: "Banyaknya bilangan 3 angka berbeda yang lebih besar dari 400 yang dapat disusun dari angka {1, 2, 3, 4, 5} adalah ...", opts: ["12", "18", "24", "36"], a: 2, why: "Ratusan hanya boleh {4, 5} (2 pilihan). Puluhan memiliki 4 pilihan tersisa dan satuan 3 pilihan tersisa. Total = 2 × 4 × 3 = 24." },
+      { id: "q19", jenjang: "Universitas", grade: "Universitas", bab: "Calculus", subbab: "Teorema Nilai Rata-Rata", topic: "Calculus", difficulty: "Pengayaan universitas", q: "Diketahui f(x) = x² pada selang [1, 3]. Nilai c ∈ (1, 3) yang memenuhi Teorema Nilai Rata-Rata adalah ...", opts: ["1,5", "2", "2,5", "√3"], a: 1, why: "Menurut MVT, f'(c) = (f(3) − f(1))/(3 − 1) = (9 − 1)/2 = 4. Karena f'(x) = 2x, maka 2c = 4 → c = 2." },
+      { id: "q20", jenjang: "Universitas", grade: "Universitas", bab: "Linear Algebra", subbab: "Nilai Eigen", topic: "Linear Algebra", difficulty: "Pengayaan universitas", q: "Nilai eigen dari matriks A = [[4, 1], [0, 2]] adalah ...", opts: ["1 dan 2", "2 dan 4", "−2 dan 4", "0 dan 4"], a: 1, why: "Selesaikan persamaan karakteristik det(A − λI) = (4 − λ)(2 − λ) = 0, sehingga nilai eigennya λ = 4 dan λ = 2." }
     ];
 
     const pageTitles = {
       home: "Beranda",
-      quiz: "Latihan Matematika",
-      topics: "Perpustakaan Materi",
+      quiz: "Latihan & Bank Soal",
+      topics: "Katalog Materi",
+      lesson: "Detail Materi",
       progress: "Progres Belajarku"
     };
 
-    let current = null, selected = null, answered = false, activeTopicGrade = "Semua";
+    let current = null, selected = null, answered = false;
+    let activeTopicGrade = "Semua";
+    let currentModuleId = null;
+    let quizMode = "practice"; // "practice" | "evaluation"
+    let evalSession = null;
 
+    // =========================================================================
+    // 3. PENYIMPANAN LOKAL & STATISTIK PROGRES (TIDAK DIUBAH)
+    // =========================================================================
     function getData() {
       try {
         return JSON.parse(localStorage.getItem("edumind_progress") || '{"total":0,"correct":0,"history":[]}');
@@ -1487,8 +2478,8 @@
         .replace(/"/g, "&quot;");
     }
 
-    function countTopicQuestions(topicName) {
-      return questions.filter(q => q.topic === topicName).length;
+    function countTopicQuestions(topicKey) {
+      return questions.filter(q => q.topic === topicKey).length;
     }
 
     function getTopicStats(d) {
@@ -1501,38 +2492,44 @@
       return map;
     }
 
+    // =========================================================================
+    // 4. RENDER BERANDA (REKOMENDASI & KARTU MATERI)
+    // =========================================================================
     function renderRecommendations(d) {
       const grid = document.getElementById("recommendationsGrid");
       if (!grid) return;
       const stats = getTopicStats(d);
 
-      const ranked = topicsCatalog.slice().sort((a, b) => {
-        const sa = stats[a.topic];
-        const sb = stats[b.topic];
+      const ranked = LEARNING_MODULES.slice().sort((a, b) => {
+        const sa = stats[a.topicKey];
+        const sb = stats[b.topicKey];
         const accA = sa ? sa.correct / sa.total : -1;
         const accB = sb ? sb.correct / sb.total : -1;
         return accA - accB;
       }).slice(0, 3);
 
-      grid.innerHTML = ranked.map(item => {
-        const st = stats[item.topic];
+      grid.innerHTML = ranked.map(mod => {
+        const st = stats[mod.topicKey];
         const reason = st
           ? `Akurasi ${Math.round((st.correct / st.total) * 100)}% dari ${st.total} soal`
           : "Belum dikerjakan";
+        const gradeLabel = mod.grade === "Universitas" ? "Universitas" : `Kelas ${mod.grade}`;
         return `
           <div class="topic-card">
             <div>
               <div class="meta-line">
-                <span>Kelas ${escapeHtml(item.grade)}</span>
+                <span>${escapeHtml(gradeLabel)}</span>
+                <span aria-hidden="true">·</span>
+                <span>${escapeHtml(mod.difficulty)}</span>
                 <span aria-hidden="true">·</span>
                 <span>${escapeHtml(reason)}</span>
               </div>
-              <h3 class="topic-card-title">${escapeHtml(item.topic)}</h3>
-              <p class="topic-card-desc">${escapeHtml(item.desc)}</p>
+              <h3 class="topic-card-title">${escapeHtml(mod.title)}</h3>
+              <p class="topic-card-desc">${escapeHtml(mod.summary)}</p>
             </div>
             <div class="topic-card-footer">
-              <span class="formula-preview mono">${escapeHtml(item.formula)}</span>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="startTopicQuiz('${item.grade}', '${item.topic}')">Latih Topik</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openModule('${mod.id}')">Baca Materi</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="startTopicQuiz('${mod.grade}', '${mod.topicKey}')">Latih Topik</button>
             </div>
           </div>
         `;
@@ -1542,56 +2539,84 @@
     function renderHomeTopics() {
       const grid = document.getElementById("homeTopicsGrid");
       if (!grid) return;
-      grid.innerHTML = topicsCatalog.map(item => {
-        const qCount = countTopicQuestions(item.topic);
+      grid.innerHTML = LEARNING_MODULES.slice(0, 6).map(mod => {
+        const qCount = countTopicQuestions(mod.topicKey);
+        const gradeLabel = mod.grade === "Universitas" ? "Universitas" : `Kelas ${mod.grade}`;
         return `
           <div class="topic-card">
             <div>
               <div class="meta-line">
-                <span>Kelas ${escapeHtml(item.grade)}</span>
+                <span>${escapeHtml(gradeLabel)}</span>
                 <span aria-hidden="true">·</span>
-                <span>${escapeHtml(item.category)}</span>
+                <span>${escapeHtml(mod.bab)}</span>
                 <span aria-hidden="true">·</span>
                 <span class="tabular">${qCount} soal</span>
               </div>
-              <h3 class="topic-card-title">${escapeHtml(item.topic)}</h3>
-              <p class="topic-card-desc">${escapeHtml(item.desc)}</p>
+              <h3 class="topic-card-title">${escapeHtml(mod.title)}</h3>
+              <p class="topic-card-desc">${escapeHtml(mod.summary)}</p>
             </div>
             <div class="topic-card-footer">
-              <span class="formula-preview mono">${escapeHtml(item.formula)}</span>
-              <button type="button" class="btn btn-outline btn-sm" onclick="startTopicQuiz('${item.grade}', '${item.topic}')">Buka Latihan</button>
+              <span class="formula-preview mono">${escapeHtml(mod.formulas[0]?.eq || "")}</span>
+              <div class="topic-card-actions">
+                <button type="button" class="btn btn-primary btn-sm" onclick="openModule('${mod.id}')">Pelajari</button>
+              </div>
             </div>
           </div>
         `;
       }).join("");
     }
 
-    function renderTopicsLibrary() {
-      const grid = document.getElementById("topicsLibraryGrid");
-      if (!grid) return;
-      const items = topicsCatalog.filter(item => activeTopicGrade === "Semua" || item.grade === activeTopicGrade);
-      grid.innerHTML = items.map(item => {
-        const qCount = countTopicQuestions(item.topic);
-        return `
-          <div class="topic-card">
-            <div>
-              <div class="meta-line">
-                <span>Kelas ${escapeHtml(item.grade)}</span>
-                <span aria-hidden="true">·</span>
-                <span>${escapeHtml(item.category)}</span>
-                <span aria-hidden="true">·</span>
-                <span class="tabular">${qCount} soal tersedia</span>
-              </div>
-              <h3 class="topic-card-title">${escapeHtml(item.topic)}</h3>
-              <p class="topic-card-desc">${escapeHtml(item.desc)}</p>
-            </div>
-            <div class="topic-card-footer">
-              <span class="formula-preview mono">${escapeHtml(item.formula)}</span>
-              <button type="button" class="btn btn-primary btn-sm" onclick="startTopicQuiz('${item.grade}', '${item.topic}')">Mulai Latihan</button>
-            </div>
-          </div>
-        `;
-      }).join("");
+    // =========================================================================
+    // 5. KATALOG MATERI, PENCARIAN, FILTER HIERARKI & PETA KURIKULUM
+    // =========================================================================
+    function populateBabFilter() {
+      const babSelect = document.getElementById("babFilter");
+      if (!babSelect) return;
+      const gradeVal = document.getElementById("catalogGradeSelect").value;
+      const prevBab = babSelect.value;
+
+      const relevant = LEARNING_MODULES.filter(m => gradeVal === "Semua" || m.grade === gradeVal);
+      const babs = Array.from(new Set(relevant.map(m => m.bab)));
+
+      babSelect.innerHTML = `<option value="Semua">Semua bab</option>` +
+        babs.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join("");
+
+      if (babs.includes(prevBab)) babSelect.value = prevBab;
+      populateSubbabFilter();
+    }
+
+    function populateSubbabFilter() {
+      const subSelect = document.getElementById("subbabFilter");
+      if (!subSelect) return;
+      const gradeVal = document.getElementById("catalogGradeSelect").value;
+      const babVal = document.getElementById("babFilter").value;
+      const prevSub = subSelect.value;
+
+      const relevant = LEARNING_MODULES.filter(m =>
+        (gradeVal === "Semua" || m.grade === gradeVal) &&
+        (babVal === "Semua" || m.bab === babVal)
+      );
+      const subbabs = Array.from(new Set(relevant.map(m => m.subbab)));
+
+      subSelect.innerHTML = `<option value="Semua">Semua subbab</option>` +
+        subbabs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+
+      if (subbabs.includes(prevSub)) subSelect.value = prevSub;
+    }
+
+    function onCatalogGradeChange() {
+      const gradeVal = document.getElementById("catalogGradeSelect").value;
+      activeTopicGrade = gradeVal;
+      document.querySelectorAll("[data-grade-filter]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.gradeFilter === gradeVal);
+      });
+      populateBabFilter();
+      applyCatalogFilters();
+    }
+
+    function onBabFilterChange() {
+      populateSubbabFilter();
+      applyCatalogFilters();
     }
 
     function filterTopics(gradeVal, btnEl) {
@@ -1599,9 +2624,256 @@
       document.querySelectorAll("[data-grade-filter]").forEach(btn => {
         btn.classList.toggle("active", btn === btnEl);
       });
-      renderTopicsLibrary();
+      const gradeSelect = document.getElementById("catalogGradeSelect");
+      if (gradeSelect) gradeSelect.value = gradeVal;
+      populateBabFilter();
+      applyCatalogFilters();
     }
 
+    function applyCatalogFilters() {
+      const grid = document.getElementById("topicsLibraryGrid");
+      const metaEl = document.getElementById("catalogResultMeta");
+      if (!grid) return;
+
+      const query = (document.getElementById("topicSearch")?.value || "").trim().toLowerCase();
+      const gradeVal = document.getElementById("catalogGradeSelect")?.value || activeTopicGrade;
+      const babVal = document.getElementById("babFilter")?.value || "Semua";
+      const subbabVal = document.getElementById("subbabFilter")?.value || "Semua";
+      const diffVal = document.getElementById("difficultyCatalogFilter")?.value || "Semua";
+
+      const items = LEARNING_MODULES.filter(mod => {
+        if (gradeVal !== "Semua" && mod.grade !== gradeVal) return false;
+        if (babVal !== "Semua" && mod.bab !== babVal) return false;
+        if (subbabVal !== "Semua" && mod.subbab !== subbabVal) return false;
+        if (diffVal !== "Semua" && mod.difficulty !== diffVal) return false;
+        if (query) {
+          const haystack = [
+            mod.title, mod.bab, mod.subbab, mod.summary, mod.jenjang, mod.grade,
+            mod.difficulty, ...mod.formulas.map(f => f.eq)
+          ].join(" ").toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (metaEl) {
+        metaEl.innerHTML = `<span class="tabular">Menampilkan ${items.length} dari ${LEARNING_MODULES.length} modul materi lengkap</span>`;
+      }
+
+      if (!items.length) {
+        grid.innerHTML = `
+          <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 28px 16px;">
+            <p style="margin: 0 0 14px; color: var(--text-muted); font-size: 14px;">Tidak ada materi yang cocok dengan kata kunci atau filter yang dipilih.</p>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetCatalogFilters()">Reset Filter Katalog</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items.map(mod => {
+        const qCount = countTopicQuestions(mod.topicKey);
+        const gradeLabel = mod.grade === "Universitas" ? "Pengayaan Universitas" : `Kelas ${mod.grade}`;
+        return `
+          <div class="topic-card">
+            <div>
+              <div class="meta-line">
+                <span>${escapeHtml(mod.jenjang)}</span>
+                <span aria-hidden="true">·</span>
+                <span>${escapeHtml(gradeLabel)}</span>
+                <span aria-hidden="true">·</span>
+                <span>${escapeHtml(mod.difficulty)}</span>
+              </div>
+              <h3 class="topic-card-title">${escapeHtml(mod.title)}</h3>
+              <div class="meta-line" style="margin-bottom: 8px;">
+                <span>${escapeHtml(mod.bab)}</span>
+                <span aria-hidden="true">/</span>
+                <span>${escapeHtml(mod.subbab)}</span>
+              </div>
+              <p class="topic-card-desc">${escapeHtml(mod.summary)}</p>
+            </div>
+            <div class="topic-card-footer">
+              <span class="tabular" style="font-size:12px; color:var(--text-muted);">${qCount} soal di bank soal</span>
+              <div class="topic-card-actions">
+                <button type="button" class="btn btn-outline btn-sm" onclick="startTopicQuiz('${mod.grade}', '${mod.topicKey}')">Latihan</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openModule('${mod.id}')">Buka Materi</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function resetCatalogFilters() {
+      document.getElementById("topicSearch").value = "";
+      document.getElementById("catalogGradeSelect").value = "Semua";
+      document.getElementById("difficultyCatalogFilter").value = "Semua";
+      activeTopicGrade = "Semua";
+      document.querySelectorAll("[data-grade-filter]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.gradeFilter === "Semua");
+      });
+      populateBabFilter();
+      applyCatalogFilters();
+    }
+
+    function renderRoadmap() {
+      const container = document.getElementById("roadmapBody");
+      if (!container) return;
+      container.innerHTML = CURRICULUM_SCOPE.map(group => `
+        <div class="roadmap-group">
+          <h4 class="roadmap-group-title">${escapeHtml(group.jenjang)} · ${escapeHtml(group.label)} (${escapeHtml(group.subject)})</h4>
+          <div class="roadmap-list">
+            ${group.topics.map(t => `
+              <div class="roadmap-item">
+                <span style="font-weight: 500; color: var(--text-main);">${escapeHtml(t.name)}</span>
+                ${t.moduleId
+                  ? `<button type="button" class="roadmap-item-link" onclick="openModule('${t.moduleId}')">Buka Modul →</button>`
+                  : `<span style="font-size: 12px; color: var(--text-muted); white-space: nowrap;">Tahap berikutnya</span>`
+                }
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleRoadmap() {
+      const body = document.getElementById("roadmapBody");
+      const btn = document.getElementById("roadmapToggleBtn");
+      const chev = document.getElementById("roadmapChevron");
+      if (!body || !btn) return;
+      const isOpen = body.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+      if (chev) chev.style.transform = isOpen ? "rotate(180deg)" : "rotate(0deg)";
+    }
+
+    // =========================================================================
+    // 6. HALAMAN DETAIL MATERI (9 STRUKTUR WAJIB)
+    // =========================================================================
+    function openModule(moduleId) {
+      const mod = LEARNING_MODULES.find(m => m.id === moduleId);
+      if (!mod) return;
+      currentModuleId = moduleId;
+
+      const gradeLabel = mod.grade === "Universitas" ? "Pengayaan Universitas" : `Kelas ${mod.grade}`;
+      const quickEl = document.getElementById("lessonQuickActions");
+      if (quickEl) {
+        quickEl.innerHTML = `
+          <button type="button" class="btn btn-secondary btn-sm" onclick="startTopicQuiz('${mod.grade}', '${mod.topicKey}', 'practice')">Latihan Topik Ini</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="startTopicQuiz('${mod.grade}', '${mod.topicKey}', 'evaluation')">Evaluasi Topik</button>
+        `;
+      }
+
+      const container = document.getElementById("lessonContainer");
+      container.innerHTML = `
+        <div class="lesson-header-card">
+          <div class="meta-line">
+            <span>${escapeHtml(mod.jenjang)}</span>
+            <span aria-hidden="true">·</span>
+            <span>${escapeHtml(mod.subject)}</span>
+            <span aria-hidden="true">·</span>
+            <span>${escapeHtml(gradeLabel)}</span>
+            <span aria-hidden="true">·</span>
+            <span>${escapeHtml(mod.bab)}</span>
+            <span aria-hidden="true">·</span>
+            <span>${escapeHtml(mod.subbab)}</span>
+          </div>
+          <h1 class="lesson-title">${escapeHtml(mod.title)}</h1>
+          <p style="margin:0; font-size:14px; color:var(--text-body);">${escapeHtml(mod.summary)}</p>
+        </div>
+
+        <div class="lesson-sections">
+          <section class="lesson-block">
+            <h2 class="lesson-block-title">01. Tujuan Pembelajaran</h2>
+            <ul class="lesson-list">
+              ${mod.objectives.map(obj => `<li>${escapeHtml(obj)}</li>`).join("")}
+            </ul>
+          </section>
+
+          <section class="lesson-block">
+            <h2 class="lesson-block-title">02. Penjelasan Konsep</h2>
+            ${mod.conceptExplanation.map(p => `<p>${escapeHtml(p)}</p>`).join("")}
+          </section>
+
+          <section class="lesson-block">
+            <h2 class="lesson-block-title">03. Definisi dan Teorema</h2>
+            <div class="theorem-box">${escapeHtml(mod.definitionTheorem)}</div>
+          </section>
+
+          <section class="lesson-block">
+            <h2 class="lesson-block-title">04. Rumus Kunci</h2>
+            <div class="formula-grid">
+              ${mod.formulas.map(f => `
+                <div class="formula-box">
+                  <span class="formula-eq mono">${escapeHtml(f.eq)}</span>
+                  <span class="formula-caption">${escapeHtml(f.label)}</span>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+
+          <section class="lesson-block">
+            <h2 class="lesson-block-title">05. Penjelasan Penggunaan Rumus</h2>
+            <p>${escapeHtml(mod.formulaUsage)}</p>
+          </section>
+
+          <section class="lesson-block">
+            <h2 class="lesson-block-title">06. Contoh Soal</h2>
+            <div class="theorem-box" style="background: var(--bg-canvas); border-color: var(--border-hairline); font-weight: 600;">
+              ${escapeHtml(mod.example.problem)}
+            </div>
+          </section>
+
+          <section class="lesson-block">
+            <h2 class="lesson-block-title">07. Pembahasan Langkah demi Langkah</h2>
+            <ol class="step-list">
+              ${mod.example.steps.map((step, idx) => `
+                <li class="step-item">
+                  <span class="step-num tabular">${idx + 1}</span>
+                  <span>${escapeHtml(step)}</span>
+                </li>
+              `).join("")}
+            </ol>
+          </section>
+
+          <section class="lesson-block">
+            <h2 class="lesson-block-title">08. Latihan Mandiri</h2>
+            ${mod.selfPractice.map((item, idx) => `
+              <div class="self-practice-item">
+                <p style="margin: 0 0 10px; font-weight: 600; color: var(--text-main);">Latihan ${idx + 1}: ${escapeHtml(item.q)}</p>
+                <button type="button" class="btn btn-outline btn-sm" onclick="toggleSelfAnswer(${idx}, this)">Lihat Pembahasan</button>
+                <div id="selfAnswer${idx}" class="self-practice-answer">
+                  <strong>Pembahasan:</strong> ${escapeHtml(item.answer)}
+                </div>
+              </div>
+            `).join("")}
+            <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+              <button type="button" class="btn btn-primary" onclick="startTopicQuiz('${mod.grade}', '${mod.topicKey}', 'practice')">Kerjakan Bank Soal Topik Ini</button>
+              <button type="button" class="btn btn-secondary" onclick="startTopicQuiz('${mod.grade}', '${mod.topicKey}', 'evaluation')">Mulai Evaluasi Topik</button>
+            </div>
+          </section>
+
+          <section class="lesson-block">
+            <h2 class="lesson-block-title">09. Pengayaan</h2>
+            <p>${escapeHtml(mod.enrichment)}</p>
+          </section>
+        </div>
+      `;
+
+      showPage("lesson");
+      const titleEl = document.getElementById("pageTitle");
+      if (titleEl) titleEl.textContent = mod.title;
+    }
+
+    function toggleSelfAnswer(idx, btn) {
+      const box = document.getElementById("selfAnswer" + idx);
+      if (!box) return;
+      const open = box.classList.toggle("open");
+      if (btn) btn.textContent = open ? "Sembunyikan Pembahasan" : "Lihat Pembahasan";
+    }
+
+    // =========================================================================
+    // 7. STATISTIK & NAVIGASI HALAMAN
+    // =========================================================================
     function updateStats() {
       const d = getData();
       const acc = d.total ? Math.round((d.correct / d.total) * 100) : 0;
@@ -1631,10 +2903,13 @@
       const historyEl = document.getElementById("history");
       if (historyEl) {
         historyEl.innerHTML = d.history.length
-          ? d.history.slice(-8).reverse().map(h => `
+          ? d.history.slice(-10).reverse().map(h => `
             <div class="history-item">
               <div style="min-width:0;">
-                <div class="meta-line" style="margin-bottom:2px;"><span>${escapeHtml(h.topic)}</span></div>
+                <div class="meta-line" style="margin-bottom:2px;">
+                  <span>${escapeHtml(h.topic)}</span>
+                  ${h.difficulty ? `<span aria-hidden="true">·</span><span>${escapeHtml(h.difficulty)}</span>` : ""}
+                </div>
                 <div class="history-q">${escapeHtml(h.q)}</div>
               </div>
               <span class="history-status ${h.ok ? "status-ok" : "status-wrong"}">
@@ -1677,7 +2952,8 @@
 
     function showPage(id) {
       document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
-      document.querySelectorAll("[data-page]").forEach(b => b.classList.toggle("active", b.dataset.page === id));
+      const navTarget = id === "lesson" ? "topics" : id;
+      document.querySelectorAll("[data-page]").forEach(b => b.classList.toggle("active", b.dataset.page === navTarget));
       const titleEl = document.getElementById("pageTitle");
       if (titleEl && pageTitles[id]) {
         titleEl.textContent = pageTitles[id];
@@ -1690,47 +2966,145 @@
       b.addEventListener("click", () => showPage(b.dataset.page));
     });
 
-    function startTopicQuiz(gradeVal, topicVal) {
+    // =========================================================================
+    // 8. SISTEM LATIHAN & EVALUASI BANK SOAL
+    // =========================================================================
+    function setQuizMode(mode) {
+      quizMode = mode;
+      const pBtn = document.getElementById("modePracticeBtn");
+      const eBtn = document.getElementById("modeEvalBtn");
+      if (pBtn) pBtn.classList.toggle("active", mode === "practice");
+      if (eBtn) eBtn.classList.toggle("active", mode === "evaluation");
+      evalSession = null;
+      startQuiz();
+    }
+
+    function startTopicQuiz(gradeVal, topicVal, mode) {
       document.getElementById("grade").value = gradeVal;
       document.getElementById("topicFilter").value = topicVal;
+      document.getElementById("difficultyFilter").value = "Semua";
+      if (mode) {
+        quizMode = mode;
+        const pBtn = document.getElementById("modePracticeBtn");
+        const eBtn = document.getElementById("modeEvalBtn");
+        if (pBtn) pBtn.classList.toggle("active", mode === "practice");
+        if (eBtn) eBtn.classList.toggle("active", mode === "evaluation");
+      }
+      evalSession = null;
       startQuiz();
+    }
+
+    function getFilteredQuestions() {
+      const g = document.getElementById("grade").value;
+      const t = document.getElementById("topicFilter").value;
+      const diff = document.getElementById("difficultyFilter")?.value || "Semua";
+      return questions.filter(q =>
+        (g === "Semua" || q.grade === g) &&
+        (t === "Semua" || q.topic === t) &&
+        (diff === "Semua" || q.difficulty === diff)
+      );
     }
 
     function startQuiz() {
       showPage("quiz");
-      const g = document.getElementById("grade").value;
-      const t = document.getElementById("topicFilter").value;
-      let list = questions.filter(q => (g === "Semua" || q.grade === g) && (t === "Semua" || q.topic === t));
+      let list = getFilteredQuestions();
 
       if (!list.length) {
         document.getElementById("quizArea").innerHTML = `
           <div class="quiz-empty">
-            <p>Belum ada soal untuk pilihan ini. Coba materi atau kelas lain.</p>
-            <button type="button" class="btn btn-secondary" onclick="startTopicQuiz('Semua', 'Semua')">Tampilkan Semua Soal</button>
+            <p>Belum ada soal untuk kombinasi filter ini. Coba pilih semua tingkat kesulitan atau topik lain.</p>
+            <button type="button" class="btn btn-secondary" onclick="startTopicQuiz('Semua', 'Semua', quizMode)">Tampilkan Semua Soal</button>
           </div>
         `;
         return;
       }
 
-      if (list.length > 1 && current) {
-        const filtered = list.filter(q => q.q !== current.q);
-        if (filtered.length) list = filtered;
+      if (quizMode === "evaluation") {
+        if (!evalSession || evalSession.completed || evalSession.filterKey !== getEvalFilterKey()) {
+          const shuffled = list.slice().sort(() => Math.random() - 0.5).slice(0, Math.min(5, list.length));
+          evalSession = {
+            filterKey: getEvalFilterKey(),
+            queue: shuffled,
+            index: 0,
+            correctCount: 0,
+            completed: false
+          };
+        } else if (answered) {
+          evalSession.index++;
+          if (evalSession.index >= evalSession.queue.length) {
+            evalSession.completed = true;
+            renderEvaluationSummary();
+            return;
+          }
+        }
+        current = evalSession.queue[evalSession.index];
+      } else {
+        evalSession = null;
+        if (list.length > 1 && current) {
+          const filtered = list.filter(q => q.q !== current.q);
+          if (filtered.length) list = filtered;
+        }
+        current = list[Math.floor(Math.random() * list.length)];
       }
 
-      current = list[Math.floor(Math.random() * list.length)];
       selected = null;
       answered = false;
       renderQuestion();
     }
 
+    function getEvalFilterKey() {
+      return [
+        document.getElementById("grade").value,
+        document.getElementById("topicFilter").value,
+        document.getElementById("difficultyFilter")?.value || "Semua"
+      ].join("|");
+    }
+
+    function renderEvaluationSummary() {
+      const area = document.getElementById("quizArea");
+      const total = evalSession.queue.length;
+      const right = evalSession.correctCount;
+      const score = Math.round((right / total) * 100);
+      area.innerHTML = `
+        <div class="quiz-empty" style="padding: 20px 8px;">
+          <div class="meta-line" style="justify-content:center;"><span>Evaluasi Selesai</span></div>
+          <h3 style="font-size: 22px; margin: 6px 0 8px; color: var(--text-main);">Skor Evaluasi: <span class="tabular" style="color: var(--primary);">${score}%</span></h3>
+          <p style="margin-bottom: 18px;">Kamu menjawab benar <strong class="tabular">${right}</strong> dari <strong class="tabular">${total}</strong> soal pada sesi evaluasi ini.</p>
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="btn btn-primary" onclick="restartEvaluation()">Ulangi Evaluasi</button>
+            <button type="button" class="btn btn-outline" onclick="setQuizMode('practice')">Kembali ke Latihan Bebas</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function restartEvaluation() {
+      evalSession = null;
+      startQuiz();
+    }
+
     function renderQuestion() {
       const area = document.getElementById("quizArea");
+      const gradeLabel = current.grade === "Universitas" ? "Pengayaan Universitas" : `Kelas ${current.grade}`;
+      const evalHeader = quizMode === "evaluation" && evalSession
+        ? `<div class="eval-banner">
+             <strong>Mode Evaluasi Terstruktur</strong>
+             <span class="tabular">Soal ${evalSession.index + 1} dari ${evalSession.queue.length}</span>
+           </div>`
+        : "";
+      const nextLabel = quizMode === "evaluation" && evalSession && evalSession.index === evalSession.queue.length - 1
+        ? "Lihat Hasil Evaluasi"
+        : "Soal berikutnya";
+
       area.innerHTML = `
+        ${evalHeader}
         <div class="question-box">
           <div class="meta-line">
-            <span>Kelas ${escapeHtml(current.grade)}</span>
+            <span>${escapeHtml(gradeLabel)}</span>
             <span aria-hidden="true">·</span>
-            <span>${escapeHtml(current.topic)}</span>
+            <span>${escapeHtml(current.bab || current.topic)}</span>
+            <span aria-hidden="true">·</span>
+            <span>${escapeHtml(current.difficulty || "Dasar")}</span>
           </div>
           <div class="question">${escapeHtml(current.q)}</div>
           <div class="options-list">
@@ -1744,7 +3118,7 @@
           </div>
           <div class="quiz-footer-actions">
             <button type="button" class="btn btn-primary" id="checkBtn" onclick="checkAnswer()" disabled>Periksa jawaban</button>
-            <button type="button" class="btn btn-secondary" onclick="startQuiz()">Soal berikutnya</button>
+            <button type="button" class="btn btn-secondary" id="nextBtn" onclick="startQuiz()">${nextLabel}</button>
           </div>
           <div id="feedback"></div>
         </div>
@@ -1767,6 +3141,10 @@
       answered = true;
       const correct = current.a;
       const ok = selected === correct;
+
+      if (quizMode === "evaluation" && evalSession && ok) {
+        evalSession.correctCount++;
+      }
 
       current.opts.forEach((_, j) => {
         const el = document.getElementById("opt" + j);
@@ -1799,7 +3177,7 @@
       const d = getData();
       d.total++;
       if (ok) d.correct++;
-      d.history.push({ topic: current.topic, q: current.q, ok });
+      d.history.push({ topic: current.topic, difficulty: current.difficulty, q: current.q, ok });
       saveData(d);
     }
 
@@ -1823,9 +3201,12 @@
       if (e.target.id === "resetModal") closeResetModal();
     });
 
+    // Inisialisasi aplikasi
+    populateBabFilter();
     renderHomeTopics();
-    renderTopicsLibrary();
+    applyCatalogFilters();
+    renderRoadmap();
     updateStats();
   </script>
 </body>
-                                                                                                                                   </html>
+  </html>
